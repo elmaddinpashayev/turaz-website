@@ -1,0 +1,55 @@
+spring:
+  application:
+    name: turaz-website
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/turaz}
+    username: ${DB_USER:turaz}
+    password: ${DB_PASSWORD:turaz}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc.time_zone: UTC
+        format_sql: false
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+  thymeleaf:
+    cache: ${THYMELEAF_CACHE:false}
+
+  messages:
+    basename: messages
+    encoding: UTF-8
+    fallback-to-system-locale: false
+
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 20MB
+
+server:
+  port: ${PORT:8080}
+  error:
+    whitelabel:
+      enabled: false
+  compression:
+    enabled: true
+
+turaz:
+  storage:
+    location: ${TURAZ_UPLOAD_DIR:uploads}
+    max-image-bytes: 5242880
+  admin:
+    # ILK ISE SALMADA yaradilan hesab - sonra sifreni deyisin
+    email: ${TURAZ_ADMIN_EMAIL:admin@turaz.az}
+    password: ${TURAZ_ADMIN_PASSWORD:Turaz2026!}
+
+logging:
+  level:
+    az.turaz: INFO

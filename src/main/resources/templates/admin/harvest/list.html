@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/admin :: page(~{::title}, ~{::section})}">
+<head><title>Yığım təqvimi — TURAZ admin</title></head>
+<body>
+<section>
+    <div class="page-title">
+        <h1>Yığım təqvimi</h1>
+        <span class="hint">Ana səhifədəki cədvəl bu sətirlərdən qurulur</span>
+    </div>
+
+    <div class="panel">
+        <div class="panel-top"><h3>Mövcud sətirlər</h3></div>
+        <div class="tbl-wrap">
+            <table>
+                <thead><tr><th>Məhsul</th><th>Başlanğıc ay</th><th>Son ay</th><th>Sıra</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="w : ${windows}">
+                    <td>
+                        <span class="badge mut" th:style="'background:' + ${w.product.accentColor} + ';color:#fff'"
+                              th:text="${w.product.nameAz}"></span>
+                    </td>
+                    <td style="font-family:var(--mono)" th:text="${w.startMonth}"></td>
+                    <td style="font-family:var(--mono)" th:text="${w.endMonth}"></td>
+                    <td style="font-family:var(--mono);opacity:.6" th:text="${w.sortOrder}"></td>
+                    <td style="text-align:right">
+                        <form class="inline" th:action="@{'/admin/teqvim/' + ${w.id} + '/sil'}" method="post"
+                              data-confirm="Bu sətir silinsin?">
+                            <button class="rowbtn" type="submit">Sil</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${windows.isEmpty()}"><td colspan="5" style="opacity:.6">Sətir yoxdur</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-top"><h3>Sətir əlavə et / yenilə</h3></div>
+        <div class="panel-body">
+            <form th:action="@{/admin/teqvim/save}" method="post">
+                <div class="f3">
+                    <label>Məhsul
+                        <select name="productId" required>
+                            <option th:each="p : ${products}" th:value="${p.id}" th:text="${p.nameAz}"></option>
+                        </select>
+                    </label>
+                    <label>Başlanğıc ay (1–12)<input type="number" name="startMonth" min="1" max="12" value="8" required></label>
+                    <label>Son ay (1–12)<input type="number" name="endMonth" min="1" max="12" value="10" required></label>
+                </div>
+                <label style="max-width:200px">Sıra nömrəsi<input type="number" name="sortOrder" value="0"></label>
+                <div><button class="btn" type="submit">Əlavə et</button></div>
+            </form>
+        </div>
+    </div>
+</section>
+</body>
+</html>

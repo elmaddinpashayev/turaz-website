@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/admin :: page(~{::title}, ~{::section})}">
+<head><title>Qalereya — TURAZ admin</title></head>
+<body>
+<section>
+    <div class="page-title"><h1>Qalereya</h1></div>
+
+    <div class="panel">
+        <div class="panel-top"><h3>Yeni şəkil</h3></div>
+        <div class="panel-body">
+            <form th:action="@{/admin/qalereya/upload}" method="post" enctype="multipart/form-data">
+                <div class="f3">
+                    <label>Fayl<input type="file" name="file" accept="image/*" required></label>
+                    <label>Albom
+                        <select name="album">
+                            <option value="bag">Bağ</option>
+                            <option value="anbar">Anbar</option>
+                            <option value="qablasdirma">Qablaşdırma</option>
+                            <option value="ixrac">İxrac</option>
+                        </select>
+                    </label>
+                    <label>Sıra nömrəsi<input type="number" name="sortOrder" value="0"></label>
+                </div>
+                <div class="f3">
+                    <label>Başlıq (AZ)<input type="text" name="captionAz"></label>
+                    <label>Caption (EN)<input type="text" name="captionEn"></label>
+                    <label>Подпись (RU)<input type="text" name="captionRu"></label>
+                </div>
+                <div><button class="btn" type="submit">Yüklə</button></div>
+            </form>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-top"><h3>Şəkillər</h3></div>
+        <div class="panel-body">
+            <p class="hint" th:if="${images.isEmpty()}">Şəkil yoxdur</p>
+            <div class="gal">
+                <figure th:each="g : ${images}">
+                    <img th:src="@{'/media/' + ${g.fileName}}" th:alt="${g.captionAz}">
+                    <figcaption>
+                        <span th:text="${g.captionAz} ?: ${g.album}">—</span>
+                        <form class="inline" th:action="@{'/admin/qalereya/' + ${g.id} + '/sil'}" method="post"
+                              data-confirm="Şəkil silinsin?">
+                            <button class="rowbtn" type="submit">Sil</button>
+                        </form>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

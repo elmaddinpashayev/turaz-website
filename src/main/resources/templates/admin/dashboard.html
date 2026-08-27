@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/admin :: page(~{::title}, ~{::section})}">
+<head><title>İdarə paneli — TURAZ</title></head>
+<body>
+<section>
+    <div class="page-title">
+        <h1>İdarə paneli</h1>
+        <a class="btn" th:href="@{/admin/xeberler/yeni}">+ Yeni xəbər</a>
+    </div>
+
+    <div class="kpis">
+        <div class="kpi"><div class="l">Dərc olunmuş xəbər</div><div class="n" th:text="${publishedCount}">0</div></div>
+        <div class="kpi"><div class="l">Qaralama</div><div class="n" th:text="${draftCount}">0</div><div class="d">redaktə gözləyir</div></div>
+        <div class="kpi"><div class="l">Yeni müraciət</div><div class="n" th:text="${newMessages}">0</div><div class="d">cavablanmayıb</div></div>
+        <div class="kpi"><div class="l">Aktiv məhsul</div><div class="n" th:text="${productCount}">0</div></div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-top">
+            <h3>Son xəbərlər</h3>
+            <a class="rowbtn" th:href="@{/admin/xeberler}">Hamısı</a>
+        </div>
+        <div class="tbl-wrap">
+            <table>
+                <thead><tr><th>Başlıq</th><th>Kateqoriya</th><th>Tarix</th><th>Status</th></tr></thead>
+                <tbody>
+                <tr th:each="p : ${recentNews.content}">
+                    <td><a th:href="@{'/admin/xeberler/' + ${p.id}}" th:text="${p.titleAz}">Başlıq</a></td>
+                    <td style="opacity:.7" th:text="${p.category}"></td>
+                    <td style="font-family:var(--mono);font-size:12.5px;opacity:.7"
+                        th:text="${p.publishedAt != null ? #temporals.format(p.publishedAt, 'dd.MM.yyyy') : '—'}"></td>
+                    <td><span th:class="'badge ' + (${p.published} ? 'ok' : 'warn')"
+                              th:text="${p.published} ? 'Dərc olunub' : 'Qaralama'"></span></td>
+                </tr>
+                <tr th:if="${recentNews.isEmpty()}"><td colspan="4" style="opacity:.6">Hələ xəbər yoxdur</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-top">
+            <h3>Son müraciətlər</h3>
+            <a class="rowbtn" th:href="@{/admin/muracietler}">Hamısı</a>
+        </div>
+        <div class="tbl-wrap">
+            <table>
+                <thead><tr><th>Ad</th><th>Şirkət</th><th>Məhsul</th><th>Status</th></tr></thead>
+                <tbody>
+                <tr th:each="m : ${recentMessages.content}">
+                    <td><a th:href="@{'/admin/muracietler/' + ${m.id}}" th:text="${m.name}"></a></td>
+                    <td style="opacity:.7" th:text="${m.company}"></td>
+                    <td style="opacity:.7" th:text="${m.productInterest}"></td>
+                    <td><span th:class="'badge ' + (${m.status.name() == 'NEW'} ? 'new' : 'mut')" th:text="${m.status}"></span></td>
+                </tr>
+                <tr th:if="${recentMessages.isEmpty()}"><td colspan="4" style="opacity:.6">Müraciət yoxdur</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/admin :: page(~{::title}, ~{::section})}">
+<head><title>Parametrlər — TURAZ admin</title></head>
+<body>
+<section>
+    <div class="page-title">
+        <h1>Parametrlər</h1>
+        <span class="hint">Ünvan, telefon, hero rəqəmləri, sosial linklər</span>
+    </div>
+    <div class="panel">
+        <div class="panel-body">
+            <form th:action="@{/admin/parametrler/save}" method="post">
+                <div class="f2">
+                    <label th:each="s : ${items}">
+                        <span th:text="${s.label} ?: ${s.settingKey}">Parametr</span>
+                        <input type="text" th:name="${s.settingKey}" th:value="${s.settingValue}">
+                        <span class="hint" th:text="${s.settingKey}"></span>
+                    </label>
+                </div>
+                <div><button class="btn" type="submit">Yadda saxla</button></div>
+            </form>
+        </div>
+    </div>
+</section>
+</body>
+</html>

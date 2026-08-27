@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/admin :: page(~{::title}, ~{::section})}">
+<head><title>Müraciət — TURAZ admin</title></head>
+<body>
+<section>
+    <div class="page-title">
+        <h1 th:text="${message.name}">Müraciət</h1>
+        <a class="btn ghost" th:href="@{/admin/muracietler}">Geri</a>
+    </div>
+
+    <div class="panel">
+        <div class="panel-body">
+            <div class="f3">
+                <div><div class="eyebrow">E-poçt</div><a th:href="'mailto:' + ${message.email}" th:text="${message.email}"></a></div>
+                <div><div class="eyebrow">Telefon</div><span th:text="${message.phone} ?: '—'"></span></div>
+                <div><div class="eyebrow">Şirkət</div><span th:text="${message.company} ?: '—'"></span></div>
+            </div>
+            <div class="f3" style="margin-top:18px">
+                <div><div class="eyebrow">Məhsul</div><span th:text="${message.productInterest} ?: '—'"></span></div>
+                <div><div class="eyebrow">Tarix</div>
+                     <span th:text="${#temporals.format(message.createdAtLocal, 'dd.MM.yyyy HH:mm')}"></span></div>
+                <div><div class="eyebrow">Status</div><span class="badge mut" th:text="${message.status}"></span></div>
+            </div>
+
+            <div style="margin-top:24px">
+                <div class="eyebrow">Mesaj</div>
+                <p style="margin-top:10px;white-space:pre-wrap" th:text="${message.message}"></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-top"><h3>Status və qeyd</h3></div>
+        <div class="panel-body">
+            <form th:action="@{'/admin/muracietler/' + ${message.id} + '/status'}" method="post">
+                <div class="f2">
+                    <label>Status
+                        <select name="status">
+                            <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}" th:selected="${s == message.status}"></option>
+                        </select>
+                    </label>
+                    <label>Daxili qeyd<textarea name="adminNote" th:text="${message.adminNote}"></textarea></label>
+                </div>
+                <div><button class="btn" type="submit">Yadda saxla</button></div>
+            </form>
+        </div>
+    </div>
+</section>
+</body>
+</html>

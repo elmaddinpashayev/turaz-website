@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/admin :: page(~{::title}, ~{::section})}">
+<head><title>Məhsul — TURAZ admin</title></head>
+<body>
+<section>
+    <div class="page-title">
+        <h1 th:text="${product.id == null} ? 'Yeni məhsul' : 'Məhsulu redaktə et'">Yeni məhsul</h1>
+        <a class="btn ghost" th:href="@{/admin/mehsullar}">Geri</a>
+    </div>
+
+    <div class="panel">
+        <div class="panel-body">
+            <form th:action="@{/admin/mehsullar/save}" th:object="${product}" method="post" enctype="multipart/form-data">
+                <input type="hidden" th:field="*{id}">
+
+                <div data-tabs>
+                    <div class="tabs">
+                        <button type="button" class="on">Azərbaycan</button>
+                        <button type="button">English</button>
+                        <button type="button">Русский</button>
+                    </div>
+                    <div class="tabpane on">
+                        <label>Ad (AZ)<input type="text" th:field="*{nameAz}" required></label>
+                        <label>Təsvir (AZ)<textarea th:field="*{descriptionAz}"></textarea></label>
+                    </div>
+                    <div class="tabpane">
+                        <label>Name (EN)<input type="text" th:field="*{nameEn}"></label>
+                        <label>Description (EN)<textarea th:field="*{descriptionEn}"></textarea></label>
+                    </div>
+                    <div class="tabpane">
+                        <label>Название (RU)<input type="text" th:field="*{nameRu}"></label>
+                        <label>Описание (RU)<textarea th:field="*{descriptionRu}"></textarea></label>
+                    </div>
+                </div>
+
+                <h3 style="margin-top:24px;font-size:18px">Spesifikasiya</h3>
+                <div class="f3">
+                    <label>Sortlar<input type="text" th:field="*{varieties}" placeholder="Gala, Golden"></label>
+                    <label>Kalibr<input type="text" th:field="*{caliber}" placeholder="65–85 mm"></label>
+                    <label>Brix<input type="text" th:field="*{brix}" placeholder="12–14"></label>
+                </div>
+                <div class="f3">
+                    <label>Qablaşdırma<input type="text" th:field="*{packaging}" placeholder="13 kq karton"></label>
+                    <label>Saxlama<input type="text" th:field="*{storageConditions}" placeholder="0…+2 °C"></label>
+                    <label>Palet<input type="text" th:field="*{palletWeight}" placeholder="1 200 kq"></label>
+                </div>
+
+                <div class="f3">
+                    <label>Kart rəngi<input type="color" th:field="*{accentColor}" style="height:44px;padding:4px"></label>
+                    <label>Sıra nömrəsi<input type="number" th:field="*{sortOrder}"></label>
+                    <label>Şəkil
+                        <input type="file" name="coverFile" accept="image/*">
+                        <span class="hint">jpg / png / webp · maks. 5 MB</span>
+                    </label>
+                </div>
+
+                <label>Slug (URL)<input type="text" th:field="*{slug}" placeholder="avtomatik yaradılır"></label>
+                <label class="row"><input type="checkbox" th:field="*{active}"> Saytda göstərilsin</label>
+
+                <img class="thumb" style="width:180px;height:120px" th:if="*{coverImage}"
+                     th:src="@{'/media/' + *{coverImage}}" alt="">
+
+                <div style="display:flex;gap:10px">
+                    <button class="btn" type="submit">Yadda saxla</button>
+                    <a class="btn ghost" th:href="@{/admin/mehsullar}">İmtina</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+</body>
+</html>

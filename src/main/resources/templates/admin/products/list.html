@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/admin :: page(~{::title}, ~{::section})}">
+<head><title>Məhsullar — TURAZ admin</title></head>
+<body>
+<section>
+    <div class="page-title">
+        <h1>Məhsullar</h1>
+        <a class="btn" th:href="@{/admin/mehsullar/yeni}">+ Yeni məhsul</a>
+    </div>
+    <div class="panel">
+        <div class="tbl-wrap">
+            <table>
+                <thead><tr><th></th><th>Ad</th><th>Sortlar</th><th>Kalibr</th><th>Sıra</th><th>Status</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="p : ${products}">
+                    <td>
+                        <img class="thumb" th:if="${p.coverImage}" th:src="@{'/media/' + ${p.coverImage}}" alt="">
+                        <span th:unless="${p.coverImage}" class="thumb" style="display:inline-block"
+                              th:style="'display:inline-block;background:' + ${p.accentColor}"></span>
+                    </td>
+                    <td><a th:href="@{'/admin/mehsullar/' + ${p.id}}" th:text="${p.nameAz}"></a></td>
+                    <td style="opacity:.7" th:text="${p.varieties}"></td>
+                    <td style="font-family:var(--mono);font-size:12.5px;opacity:.7" th:text="${p.caliber}"></td>
+                    <td style="font-family:var(--mono);opacity:.6" th:text="${p.sortOrder}"></td>
+                    <td><span th:class="'badge ' + (${p.active} ? 'ok' : 'mut')" th:text="${p.active} ? 'Aktiv' : 'Gizli'"></span></td>
+                    <td style="text-align:right;white-space:nowrap">
+                        <a class="rowbtn" th:href="@{'/admin/mehsullar/' + ${p.id}}">Redaktə</a>
+                        <form class="inline" th:action="@{'/admin/mehsullar/' + ${p.id} + '/sil'}" method="post"
+                              data-confirm="Məhsul və onun təqvim sətri silinsin?">
+                            <button class="rowbtn" type="submit">Sil</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${products.isEmpty()}"><td colspan="7" style="opacity:.6">Məhsul yoxdur</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+</body>
+</html>

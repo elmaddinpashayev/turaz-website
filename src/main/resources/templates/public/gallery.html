@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/public :: page(~{::title}, ~{::main})}">
+<head><title th:text="#{nav.gallery} + ' — TURAZ'">Qalereya</title></head>
+<body>
+<main>
+    <div class="pagehead">
+        <div class="wrap">
+            <div class="eyebrow on-dark" th:text="#{gallery.eyebrow}">Qalereya</div>
+            <h1 th:text="#{gallery.title}">Bağdan kadrlar</h1>
+        </div>
+    </div>
+    <section class="section">
+        <div class="wrap">
+            <p class="note light" th:if="${gallery.isEmpty()}" th:text="#{gallery.empty}">Boş</p>
+            <div class="gal-grid" th:unless="${gallery.isEmpty()}">
+                <figure th:each="g : ${gallery}">
+                    <img th:src="@{'/media/' + ${g.fileName}}" th:alt="${g.caption}">
+                    <figcaption th:if="${g.caption}" th:text="${g.caption}"></figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

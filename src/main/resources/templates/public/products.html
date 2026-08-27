@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/public :: page(~{::title}, ~{::main})}">
+<head><title th:text="#{nav.products} + ' — TURAZ'">Məhsullar</title></head>
+<body>
+<main>
+    <div class="pagehead">
+        <div class="wrap">
+            <div class="eyebrow on-dark" th:text="#{products.eyebrow}">Kataloq</div>
+            <h1 th:text="#{nav.products}">Məhsullar</h1>
+        </div>
+    </div>
+    <section class="section">
+        <div class="wrap">
+            <p class="note light" th:if="${products.isEmpty()}" th:text="#{products.empty}">Boş</p>
+            <div class="prod-grid" th:unless="${products.isEmpty()}">
+                <a class="prod" th:each="p : ${products}" th:href="@{'/mehsullar/' + ${p.slug}}">
+                    <div class="ph" th:style="'background:' + ${p.accentColor}">
+                        <img th:if="${p.coverImage}" th:src="@{'/media/' + ${p.coverImage}}" th:alt="${p.name}">
+                        <span class="tag" th:text="${p.name}">Nar</span>
+                    </div>
+                    <div class="prod-body">
+                        <h3 th:text="${p.name}">Nar</h3>
+                        <p th:text="${p.description}"></p>
+                        <div class="spec">
+                            <div th:if="${p.varieties}"><span th:text="#{spec.varieties}"></span><b th:text="${p.varieties}"></b></div>
+                            <div th:if="${p.caliber}"><span th:text="#{spec.caliber}"></span><b th:text="${p.caliber}"></b></div>
+                            <div th:if="${p.brix}"><span th:text="#{spec.brix}"></span><b th:text="${p.brix}"></b></div>
+                            <div th:if="${p.palletWeight}"><span th:text="#{spec.pallet}"></span><b th:text="${p.palletWeight}"></b></div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

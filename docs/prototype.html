@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TURAZ — Gəndob bağları · dizayn prototipi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* TURAZ - public sayt stilleri (isiqli palitra) */
+:root{
+  --paper:#FBFAF6;       /* esas fon - isti agimtil */
+  --mist:#EEF4E9;        /* solgun yasil bloklar */
+  --mist-2:#E3ECDD;      /* bir az daha toxunulmus yasil */
+  --ink:#1D3A2C;         /* tund yasil - basliqlar */
+  --text:#23302A;
+  --muted:#67766D;
+  --leaf:#3E8C61;
+  --nar:#C4383D;         /* nar - vurgu rengi */
+  --nar-soft:#E0736F;
+  --amber:#DFA23C;
+  --line:rgba(29,58,44,.13);
+  --line-2:rgba(29,58,44,.08);
+  --display:'Fraunces',Georgia,serif;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,monospace;
+  --row:repeating-linear-gradient(101deg, rgba(29,58,44,.055) 0 1px, transparent 1px 13px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2.5px solid var(--nar);outline-offset:3px}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.eyebrow,.eyebrow.on-dark{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--nar);flex:none}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.05;letter-spacing:-.015em;margin:0;color:var(--ink)}
+h1{font-size:clamp(38px,6.4vw,78px)}
+h2{font-size:clamp(28px,3.7vw,46px)}
+h3{font-size:20px;line-height:1.2}
+p{margin:0}
+.lede{font-size:clamp(16px,1.6vw,19px);color:var(--muted);max-width:62ch}
+.prose p{margin-bottom:16px;font-size:17px}
+
+/* ---- top bar / nav ---- */
+.topbar{background:var(--mist-2);color:var(--muted);font-size:12.5px;border-bottom:1px solid var(--line-2)}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:38px}
+.topbar .mono{font-family:var(--mono);letter-spacing:.06em}
+.langs{display:flex;gap:2px}
+.langs a{text-decoration:none;padding:3px 8px;border-radius:3px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:inherit}
+.langs a.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(29,58,44,.08)}
+
+.nav{position:sticky;top:0;z-index:60;background:rgba(251,250,246,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px;position:relative}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand .mark{width:30px;height:30px;flex:none}
+.brand b{font-family:var(--display);font-size:25px;letter-spacing:.02em;font-weight:700}
+.brand small{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);display:block;margin-top:-3px}
+.menu{display:flex;gap:28px;align-items:center}
+.menu a{text-decoration:none;font-size:14.5px;padding:6px 0;border-bottom:1.5px solid transparent}
+.menu a:hover,.menu a.on{border-color:var(--nar)}
+.btn{display:inline-flex;align-items:center;gap:9px;border:0;border-radius:3px;padding:13px 22px;font-size:14px;font-weight:500;text-decoration:none;background:var(--nar);color:#fff;transition:background .18s ease}
+.btn:hover{background:#A72B31}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--nar);color:var(--nar)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.dark:hover{background:#2A5340}
+.btn.sm{padding:9px 15px;font-size:13px}
+.burger{display:none;background:#fff;border:1px solid var(--line);border-radius:3px;padding:9px 11px}
+
+/* ---- hero ---- */
+.hero{background:linear-gradient(168deg,#F4F8EF 0%,#E7F0E1 100%);color:var(--text);position:relative;overflow:hidden;border-bottom:1px solid var(--line-2)}
+.hero::after{content:"";position:absolute;inset:0;background:var(--row);pointer-events:none}
+.hero .wrap{position:relative;z-index:2;padding:88px 0 0}
+.hero h1{max-width:15ch}
+.hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:56px;align-items:end}
+.hero-lede{color:var(--muted);font-size:17px;max-width:44ch;margin-top:26px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.coord{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:2;border-left:2px solid var(--nar);padding-left:18px}
+.coord b{color:var(--ink);font-weight:500;display:block;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:74px}
+.stat{padding:26px 24px 34px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat .n{font-family:var(--display);font-size:clamp(30px,3.4vw,44px);color:var(--ink);line-height:1}
+.stat .n span{font-size:16px;color:var(--nar);font-family:var(--sans);margin-left:4px}
+.stat .l{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+
+/* ---- sections ---- */
+.section{padding:96px 0}
+.section.tight{padding:70px 0}
+.section.alt{background:var(--mist)}
+.section.dark{background:var(--mist-2)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:44px;flex-wrap:wrap}
+.head h2{max-width:18ch}
+.head .lede{margin-top:14px}
+
+/* ---- yigim teqvimi ---- */
+.cal{border:1px solid var(--line);background:#fff;border-radius:4px;overflow:hidden}
+.cal-months{display:grid;grid-template-columns:150px repeat(12,1fr);border-bottom:1px solid var(--line);background:var(--mist)}
+.cal-months span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-align:center;padding:11px 0;color:var(--muted)}
+.cal-months span:first-child{text-align:left;padding-left:18px}
+.cal-row{display:grid;grid-template-columns:150px repeat(12,1fr);align-items:center;border-bottom:1px solid var(--line-2)}
+.cal-row:last-child{border-bottom:0}
+.cal-row:hover{background:var(--mist)}
+.cal-name{padding:16px 18px;font-size:14.5px;display:flex;align-items:center;gap:9px;color:var(--ink)}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.bar{height:10px;border-radius:5px;grid-row:1;opacity:.9}
+.note{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:14px}
+.note.light{color:var(--muted)}
+
+/* ---- mehsul kartlari ---- */
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.prod{background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:box-shadow .2s ease,transform .2s ease}
+.prod:hover{box-shadow:0 12px 30px rgba(29,58,44,.08);transform:translateY(-2px)}
+.prod .ph{aspect-ratio:4/3;background:var(--mist-2);position:relative;overflow:hidden}
+.prod .ph::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.72)}
+.prod .ph::after{content:"";position:absolute;inset:0;background:var(--row)}
+.prod .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+.prod .ph .tag{position:absolute;left:14px;top:14px;z-index:3;background:#fff;color:var(--ink);font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:2px;box-shadow:0 1px 3px rgba(29,58,44,.1)}
+.prod-body{padding:24px 22px 26px;display:flex;flex-direction:column;gap:14px;flex:1}
+.prod-body p{font-size:14.5px;color:var(--muted)}
+.spec{border-top:1px solid var(--line);margin-top:auto;padding-top:14px;display:grid;gap:6px}
+.spec div{display:flex;justify-content:space-between;gap:14px;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.spec div b{color:var(--ink);font-weight:500;text-align:right}
+
+/* ---- zencir ---- */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line)}
+.step{padding:28px 22px 0;border-right:1px solid var(--line);position:relative}
+.step:last-child{border-right:0}
+.step .no{font-family:var(--mono);font-size:11px;color:var(--nar);letter-spacing:.14em}
+.step h3{font-size:19px;margin:14px 0 10px}
+.step p{font-size:14px;color:var(--muted)}
+.step::before{content:"";position:absolute;top:-1px;left:0;width:36px;height:3px;background:var(--nar)}
+
+/* ---- split / sekiller ---- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.figure{aspect-ratio:5/4;background:var(--mist-2);position:relative;overflow:hidden;border-radius:4px}
+.figure::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.7)}
+.figure::after{content:"";position:absolute;inset:0;background:var(--row)}
+.figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+.figure .cap{position:absolute;left:14px;bottom:14px;z-index:3;background:#fff;color:var(--ink);font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:7px 13px;border-radius:2px;box-shadow:0 1px 3px rgba(29,58,44,.1)}
+
+/* ---- xeber kartlari ---- */
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.card{background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(29,58,44,.08)}
+.card .ph{aspect-ratio:16/10;background:var(--mist-2);position:relative;overflow:hidden}
+.card .ph::after{content:"";position:absolute;inset:0;background:var(--row)}
+.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+.card-body{padding:22px 22px 26px;display:flex;flex-direction:column;gap:11px}
+.meta{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--nar)}
+.card h3{font-size:19px}
+.card p{font-size:14.5px;color:var(--muted)}
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gal-grid figure{margin:0;position:relative;aspect-ratio:1;background:var(--mist-2);overflow:hidden;border-radius:4px}
+.gal-grid img{width:100%;height:100%;object-fit:cover}
+.gal-grid figcaption{position:absolute;left:0;right:0;bottom:0;background:rgba(255,255,255,.92);color:var(--ink);font-family:var(--mono);font-size:10.5px;padding:7px 11px}
+
+/* ---- formalar ---- */
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px}
+.info div{padding:18px 0;border-bottom:1px solid var(--line)}
+.info .k{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.info .v{font-size:16px;margin-top:6px;color:var(--ink)}
+form{display:grid;gap:16px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:7px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+input,textarea,select{font-family:var(--sans);font-size:15px;padding:13px 14px;border:1px solid var(--line);background:#fff;color:var(--text);border-radius:3px;width:100%}
+input:focus,textarea:focus,select:focus{border-color:var(--leaf)}
+input::placeholder,textarea::placeholder{color:#A3AEA7}
+textarea{min-height:120px;resize:vertical}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.alert{border-left:3px solid var(--leaf);background:#fff;padding:14px 16px;font-size:14.5px;margin-bottom:20px;border-radius:3px}
+.err{color:var(--nar);font-size:12.5px;font-family:var(--mono)}
+
+/* ---- sehife basligi ---- */
+.pagehead{background:linear-gradient(168deg,#F4F8EF 0%,#E7F0E1 100%);padding:66px 0 56px;position:relative;overflow:hidden;border-bottom:1px solid var(--line-2)}
+.pagehead::after{content:"";position:absolute;inset:0;background:var(--row)}
+.pagehead .wrap{position:relative;z-index:2}
+.pagehead h1{font-size:clamp(34px,4.6vw,58px);margin-top:16px}
+.pager{display:flex;gap:10px;justify-content:center;margin-top:44px;font-family:var(--mono);font-size:13px}
+.pager a,.pager span{padding:9px 14px;border:1px solid var(--line);text-decoration:none;background:#fff;border-radius:3px}
+.pager .on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* ---- footer ---- */
+footer{background:var(--mist-2);color:var(--muted);padding:64px 0 26px;font-size:14px;border-top:1px solid var(--line-2)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:44px;border-bottom:1px solid var(--line)}
+.foot-grid h4{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:400}
+.foot-grid a{display:block;text-decoration:none;padding:5px 0}
+.foot-grid a:hover{color:var(--nar)}
+.foot-bottom{display:flex;justify-content:space-between;gap:20px;padding-top:22px;font-family:var(--mono);font-size:11.5px;color:var(--muted);flex-wrap:wrap}
+
+@media (max-width:960px){
+  .hero-grid,.split,.contact{grid-template-columns:1fr;gap:36px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(2n){border-right:0}
+  .stat{border-bottom:1px solid var(--line)}
+  .prod-grid,.news-grid,.steps,.gal-grid{grid-template-columns:1fr 1fr}
+  .step{border-bottom:1px solid var(--line);padding-bottom:24px}
+  .menu{display:none}
+  .burger{display:block}
+  .menu.open{display:flex;position:absolute;top:72px;left:0;right:0;background:var(--paper);flex-direction:column;gap:0;padding:12px 0 20px;border-bottom:1px solid var(--line);z-index:70}
+  .menu.open a{padding:12px 0;border-bottom:1px solid var(--line)}
+  .cal-months,.cal-row{grid-template-columns:96px repeat(12,1fr)}
+  .cal-months span:first-child,.cal-name{padding-left:12px}
+  .cal-name{font-size:13px}
+}
+@media (max-width:640px){
+  .prod-grid,.news-grid,.steps,.f2,.foot-grid,.gal-grid{grid-template-columns:1fr}
+  .section{padding:64px 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+#admin *{box-sizing:border-box}
+#admin{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.55}
+#admin a{color:inherit}
+#admin button{font:inherit;cursor:pointer}
+#admin :focus-visible{outline:2.5px solid var(--nar);outline-offset:2px}
+#admin h1, #admin h2, #admin h3{font-family:var(--display);font-weight:600;margin:0;line-height:1.15;color:var(--ink)}
+#admin .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+#admin .adm{display:grid;grid-template-columns:242px 1fr;min-height:100vh}
+#admin .side{background:#fff;border-right:1px solid var(--line);padding:22px 0;display:flex;flex-direction:column}
+#admin .brand{display:flex;align-items:center;gap:10px;text-decoration:none;padding:0 22px 26px;color:var(--ink)}
+#admin .brand .mark{width:30px;height:30px}
+#admin .brand b{font-family:var(--display);font-size:24px;font-weight:700}
+#admin .brand small{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:block;margin-top:-3px}
+#admin .side nav{display:grid;gap:2px;padding:0 12px}
+#admin .side nav a, #admin .side nav button{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:4px;text-decoration:none;color:var(--muted);font-size:14px;background:none;border:0;text-align:left;width:100%}
+#admin .side nav a:hover, #admin .side nav button:hover{background:var(--mist);color:var(--ink)}
+#admin .side nav a.on, #admin .side nav button.on{background:var(--nar);color:#fff}
+#admin .side .out{margin-top:auto;padding:16px 22px 0;border-top:1px solid var(--line)}
+#admin .adm-top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px 34px;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
+#admin .who{display:flex;align-items:center;gap:11px;font-size:14px;color:var(--muted)}
+#admin .avatar{width:32px;height:32px;border-radius:50%;background:var(--mist-2);display:grid;place-items:center;font-family:var(--mono);font-size:12px;color:var(--ink)}
+#admin .adm-body{padding:30px 34px 70px}
+#admin .page-title{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:26px;flex-wrap:wrap}
+#admin .page-title h1{font-size:30px}
+#admin .btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:3px;padding:11px 18px;font-size:14px;text-decoration:none;background:var(--nar);color:#fff}
+#admin .btn:hover{background:#A72B31}
+#admin .btn.sm{padding:8px 13px;font-size:13px}
+#admin .btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+#admin .btn.ghost:hover{border-color:var(--nar);color:var(--nar)}
+#admin .btn.danger{background:#A72B31}
+#admin .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+#admin .kpi{border:1px solid var(--line);background:var(--panel);border-radius:4px;padding:20px}
+#admin .kpi .l{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+#admin .kpi .n{font-family:var(--display);font-size:34px;margin-top:10px;line-height:1;color:var(--ink)}
+#admin .kpi .d{font-family:var(--mono);font-size:11px;color:var(--nar);margin-top:6px}
+#admin .panel{border:1px solid var(--line);background:var(--panel);border-radius:4px;margin-bottom:24px;overflow:hidden}
+#admin .panel-top{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid var(--line);gap:16px;flex-wrap:wrap;background:#FCFDFB}
+#admin .panel-top h3{font-size:18px}
+#admin .panel-body{padding:22px}
+#admin table{width:100%;border-collapse:collapse;font-size:14px}
+#admin th{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:400;padding:13px 22px;border-bottom:1px solid var(--line);background:var(--mist)}
+#admin td{padding:14px 22px;border-bottom:1px solid var(--line-2);vertical-align:middle}
+#admin tr:last-child td{border-bottom:0}
+#admin tbody tr:hover{background:#FAFBF8}
+#admin .tbl-wrap{overflow-x:auto}
+#admin .badge{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;padding:4px 9px;border-radius:3px;white-space:nowrap}
+#admin .badge.ok{background:#E1F1E6;color:#2C6E48}
+#admin .badge.warn{background:#FBF0DA;color:#8A6317}
+#admin .badge.new{background:#FBE4E4;color:#A72B31}
+#admin .badge.mut{background:var(--mist-2);color:var(--muted)}
+#admin .rowbtn{background:#fff;border:1px solid var(--line);color:var(--muted);padding:6px 11px;border-radius:3px;font-size:12.5px;text-decoration:none;display:inline-block;margin-right:6px}
+#admin .rowbtn:hover{border-color:var(--nar);color:var(--nar)}
+#admin .inline{display:inline}
+#admin form{display:grid;gap:16px}
+#admin label{display:grid;gap:7px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+#admin label.row{display:flex;align-items:center;gap:10px;text-transform:none;font-family:var(--sans);font-size:14px;letter-spacing:0;color:var(--text)}
+#admin input, #admin textarea, #admin select{font-family:var(--sans);font-size:15px;padding:11px 13px;border:1px solid var(--line);background:#fff;color:var(--text);border-radius:3px;width:100%}
+#admin input:focus, #admin textarea:focus, #admin select:focus{border-color:var(--leaf)}
+#admin input[type=checkbox]{width:auto}
+#admin textarea{min-height:110px;resize:vertical}
+#admin .f2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#admin .f3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+#admin .tabs{display:flex;gap:2px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+#admin .tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:10px 16px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+#admin .tabs button.on{color:var(--ink);border-color:var(--nar)}
+#admin .tabpane{display:none}
+#admin .tabpane.on{display:grid;gap:16px}
+#admin .flash{padding:13px 18px;margin-bottom:20px;font-size:14px;border-left:3px solid var(--leaf);background:#E9F4ED;border-radius:3px;color:#2C6E48}
+#admin .flash.bad{border-color:var(--nar);background:#FBE9E9;color:#A72B31}
+#admin .hint{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:none;letter-spacing:0}
+#admin .thumb{width:56px;height:40px;object-fit:cover;border:1px solid var(--line);border-radius:3px}
+#admin .login{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(168deg,#F4F8EF 0%,#E7F0E1 100%)}
+#admin .login-box{width:min(400px,100%);border:1px solid var(--line);padding:34px;background:#fff;border-radius:5px;box-shadow:0 16px 40px rgba(29,58,44,.07)}
+#admin .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+#admin .gal figure{margin:0;border:1px solid var(--line);background:#fff;border-radius:4px;overflow:hidden}
+#admin .gal img{width:100%;aspect-ratio:4/3;object-fit:cover}
+#admin .gal figcaption{padding:10px 12px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+@media (max-width:900px){#admin .adm{grid-template-columns:1fr}
+#admin .side{flex-direction:row;overflow-x:auto;align-items:center;padding:12px;border-right:0;border-bottom:1px solid var(--line)}
+#admin .side .brand, #admin .side .out{display:none}
+#admin .side nav{display:flex}
+#admin .kpis{grid-template-columns:1fr 1fr}
+#admin .gal{grid-template-columns:1fr 1fr}
+#admin .f2, #admin .f3{grid-template-columns:1fr}
+#admin .adm-body, #admin .adm-top{padding-inline:18px}
+#admin th, #admin td{padding-inline:14px}}
+
+/* --- prototip-e mexsus --- */
+.page{display:none}
+.page.active{display:block}
+#admin{min-height:100vh;background:#F6F7F2}
+.langs button{background:none;border:0;color:inherit;padding:3px 8px;border-radius:3px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;cursor:pointer}
+.langs button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(29,58,44,.08)}
+.menu a[aria-current="page"]{border-color:var(--nar)}
+.bar{position:relative}
+.bar::after{content:attr(data-window);position:absolute;left:calc(100% + 10px);top:-4px;font-family:var(--mono);font-size:10.5px;color:var(--muted);white-space:nowrap}
+.certs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cert{background:#fff;border:1px solid var(--line);border-radius:4px;padding:24px 22px}
+.cert b{font-family:var(--display);font-size:19px;display:block;color:var(--ink)}
+.cert span{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.08em}
+.checks{display:grid;gap:14px;margin-top:26px;padding:0}
+.checks li{list-style:none;display:flex;gap:12px;font-size:15px;align-items:flex-start}
+.checks svg{flex:none;margin-top:4px}
+#admin .adm-main{padding:0 0 60px}
+#admin .modal{position:fixed;inset:0;background:rgba(29,58,44,.35);display:none;place-items:center;z-index:100;padding:20px}
+#admin .modal.on{display:grid}
+#admin .sheet{background:#fff;border:1px solid var(--line);border-radius:5px;width:min(620px,100%);max-height:88vh;overflow:auto;box-shadow:0 24px 60px rgba(29,58,44,.18)}
+#admin .sheet-top{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}
+#admin .sheet-body{padding:24px}
+#admin .sheet-foot{display:flex;justify-content:flex-end;gap:10px;padding:18px 24px;border-top:1px solid var(--line);background:#FCFDFB}
+#admin .x{background:none;border:0;color:var(--muted);font-size:22px;line-height:1}
+#admin .demo-note{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:16px;text-align:center}
+.flag{position:fixed;right:16px;bottom:16px;z-index:200;background:var(--nar);color:#fff;font-family:var(--mono);font-size:11px;letter-spacing:.08em;padding:9px 14px;border-radius:3px;box-shadow:0 8px 22px rgba(29,58,44,.2)}
+@media (max-width:960px){.certs{grid-template-columns:1fr 1fr}.bar::after{display:none}}
+@media (max-width:640px){.certs{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+
+<!-- ══════════ PUBLIC SITE ══════════ -->
+<div id="site">
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="mono">Gəndob, Şabran · Azərbaycan</span>
+    <div style="display:flex;align-items:center;gap:18px">
+      <span class="mono" style="opacity:.7">ixrac@turaz.az</span>
+      <div class="langs">
+        <button aria-pressed="true">AZ</button>
+        <button aria-pressed="false">EN</button>
+        <button aria-pressed="false">RU</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#/" class="brand" data-link>
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="15" fill="#1D3A2C"/>
+        <path d="M16 6c5 3 7.5 6.5 7.5 10.5C23.5 21 20.2 24.5 16 26c-4.2-1.5-7.5-5-7.5-9.5C8.5 12.5 11 9 16 6z" fill="#C4383D"/>
+        <circle cx="16" cy="17" r="2.4" fill="#FBFAF6"/>
+      </svg>
+      <span><b>TURAZ</b><small>Meyvə bağları</small></span>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#/" data-link aria-current="page">Ana səhifə</a>
+      <a href="#/mehsullar" data-link>Məhsullar</a>
+      <a href="#/xeberler" data-link>Xəbərlər</a>
+      <a href="#/#haqqimizda">Haqqımızda</a>
+      <a href="#/#elaqe">Əlaqə</a>
+    </nav>
+    <div style="display:flex;gap:10px;align-items:center">
+      <a class="btn sm dark" href="#/admin" data-link>Admin panel</a>
+      <button class="burger" id="burger" aria-label="Menyu" aria-expanded="false">
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M0 1h18M0 6h18M0 11h18" stroke="#1D3A2C" stroke-width="1.6"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ---------- HOME ---------- -->
+<main class="page active" id="page-home">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow on-dark">1997-dən bəri · Şabran rayonu</div>
+          <h1 style="margin-top:22px">Gəndobun bağlarında <em>yetişən</em> meyvə.</h1>
+          <p class="hero-lede">Xəzərin şimal yamaclarında 520 hektar intensiv bağ, öz soyuducu anbarımız və çeşidləmə xətti — ağacdan yükləmə platformasına qədər bir zəncir.</p>
+          <div class="hero-cta">
+            <a class="btn" href="#/mehsullar" data-link>Məhsul kataloqu</a>
+            <a class="btn ghost" href="#/#elaqe">İxrac sorğusu göndər</a>
+          </div>
+        </div>
+        <div class="coord">
+          <b>41°12′ N / 48°58′ E</b>
+          Dəniz səviyyəsindən 180–420 m<br>
+          Orta illik yağıntı 480 mm<br>
+          Gilli-qumsal torpaq
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="n">520<span>ha</span></div><div class="l">İntensiv bağ sahəsi</div></div>
+        <div class="stat"><div class="n">6</div><div class="l">Əsas meyvə növü</div></div>
+        <div class="stat"><div class="n">4 200<span>t</span></div><div class="l">Soyuducu anbar tutumu</div></div>
+        <div class="stat"><div class="n">9</div><div class="l">İxrac bazarı</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNATURE: harvest calendar -->
+  <section class="section dark">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="eyebrow on-dark">Yığım təqvimi</div>
+          <h2 style="margin-top:18px">Hansı ayda nə yüklənir</h2>
+          <p class="lede" style="margin-top:14px">Alıcı üçün ən vacib cədvəl: hər növün bağdan yığıldığı və soyuducudan çıxarıla bildiyi pəncərə.</p>
+        </div>
+        <a class="btn ghost" href="#/mehsullar" data-link>Spesifikasiyalara bax</a>
+      </div>
+
+      <div class="cal">
+        <div class="cal-months">
+          <span>Növ</span><span>Yan</span><span>Fev</span><span>Mar</span><span>Apr</span><span>May</span><span>İyn</span>
+          <span>İyl</span><span>Avq</span><span>Sen</span><span>Okt</span><span>Noy</span><span>Dek</span>
+        </div>
+        <div class="cal-row"><div class="cal-name"><i class="dot" style="background:#D9535A"></i>Gilas</div>
+          <div class="bar" style="grid-column:7/9;background:#D9535A" data-window="V–VI"></div></div>
+        <div class="cal-row"><div class="cal-name"><i class="dot" style="background:#E08A4B"></i>Nektarin</div>
+          <div class="bar" style="grid-column:9/11;background:#E08A4B" data-window="VII–VIII"></div></div>
+        <div class="cal-row"><div class="cal-name"><i class="dot" style="background:#7FD3A5"></i>Alma</div>
+          <div class="bar" style="grid-column:10/13;background:#7FD3A5" data-window="VIII–X"></div></div>
+        <div class="cal-row"><div class="cal-name"><i class="dot" style="background:#9B7FD3"></i>Üzüm</div>
+          <div class="bar" style="grid-column:10/12;background:#9B7FD3" data-window="VIII–IX"></div></div>
+        <div class="cal-row"><div class="cal-name"><i class="dot" style="background:#B3252B"></i>Nar</div>
+          <div class="bar" style="grid-column:11/14;background:#B3252B" data-window="IX–XI"></div></div>
+        <div class="cal-row"><div class="cal-name"><i class="dot" style="background:#C98A16"></i>Heyva</div>
+          <div class="bar" style="grid-column:12/14;background:#C98A16" data-window="X–XI"></div></div>
+      </div>
+      <p class="cal-note">// Rəqəmlər və pəncərələr nümunə məlumatdır — real yığım cədvəli admin paneldən idarə olunacaq.</p>
+    </div>
+  </section>
+
+  <!-- products -->
+  <section class="section" id="mehsullar-teaser">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="eyebrow">Kataloq</div>
+          <h2 style="margin-top:18px">Bağdan gələn məhsullar</h2>
+        </div>
+        <a class="btn dark" href="#/mehsullar" data-link>Bütün məhsullar</a>
+      </div>
+      <div class="prod-grid">
+        <article class="prod">
+          <div class="ph" style="background:#C4383D"><span class="tag">Nar</span></div>
+          <div class="prod-body">
+            <h3>Nar</h3>
+            <p>Gülöyşə və Bala Mürsəl sortları. Qabığı nazik, dənəsi tünd — uzun daşınmaya davamlı.</p>
+            <div class="spec">
+              <div><span>Sortlar</span><b>Gülöyşə, Bala Mürsəl</b></div>
+              <div><span>Kalibr</span><b>250–600 q</b></div>
+              <div><span>Qablaşdırma</span><b>5 / 10 kq karton</b></div>
+              <div><span>Saxlama</span><b>+4 °C, 90% RH</b></div>
+            </div>
+          </div>
+        </article>
+        <article class="prod">
+          <div class="ph" style="background:#4E9E63"><span class="tag">Alma</span></div>
+          <div class="prod-body">
+            <h3>Alma</h3>
+            <p>Gala, Golden Delicious, Fuji. Sıx əkin sistemi, damcı suvarma, əl ilə yığım.</p>
+            <div class="spec">
+              <div><span>Sortlar</span><b>Gala, Golden, Fuji</b></div>
+              <div><span>Kalibr</span><b>65–85 mm</b></div>
+              <div><span>Qablaşdırma</span><b>13 / 18 kq</b></div>
+              <div><span>Saxlama</span><b>0…+2 °C, ULO</b></div>
+            </div>
+          </div>
+        </article>
+        <article class="prod">
+          <div class="ph" style="background:#DFA23C"><span class="tag">Heyva</span></div>
+          <div class="prod-body">
+            <h3>Heyva</h3>
+            <p>Ətirli yerli sortlar, oktyabr–noyabr yığımı, emal və təzə satış üçün.</p>
+            <div class="spec">
+              <div><span>Sortlar</span><b>Yerli seleksiya</b></div>
+              <div><span>Kalibr</span><b>200–450 q</b></div>
+              <div><span>Qablaşdırma</span><b>8 kq karton</b></div>
+              <div><span>Saxlama</span><b>0…+1 °C</b></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- process -->
+  <section class="section alt tight">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="eyebrow">Zəncir</div>
+          <h2 style="margin-top:18px">Ağacdan konteynerə beş mərhələ</h2>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="no">01</div><h3>Becərmə</h3><p>Damcı suvarma, aqronom nəzarəti, torpaq analizi əsasında qidalandırma.</p></div>
+        <div class="step"><div class="no">02</div><h3>Yığım</h3><p>Əl ilə yığım, sahədə ilkin ayırma, 4 saat ərzində soyuducuya çatdırma.</p></div>
+        <div class="step"><div class="no">03</div><h3>Ön soyutma</h3><p>Sahə istiliyinin çıxarılması — rəf ömrünü uzadan ən kritik mərhələ.</p></div>
+        <div class="step"><div class="no">04</div><h3>Çeşidləmə</h3><p>Kalibr və rəngə görə ayırma, qablaşdırma, partiya nömrəsi ilə etiketləmə.</p></div>
+        <div class="step"><div class="no">05</div><h3>Yükləmə</h3><p>Soyuducu konteyner, fitosanitar sənədlər, partiya üzrə izlənilə bilən sənədləşmə.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- about -->
+  <section class="section" id="haqqimizda">
+    <div class="wrap split">
+      <div class="figure" style="background:#4E9E63"><span class="cap">Gəndob, bağ sahəsi</span></div>
+      <div>
+        <div class="eyebrow">Haqqımızda</div>
+        <h2 style="margin-top:18px">Bir kənddə başlayan bağçılıq işi</h2>
+        <p class="lede" style="margin-top:18px">TURAZ Şabran rayonunun Gəndob kəndində qurulub. Şirkət intensiv bağçılıq, meyvənin soyuducuda saxlanması, çeşidlənməsi və ixracı ilə məşğuldur. Mövsümdə yüzlərlə yerli sakin bağlarda işləyir.</p>
+        <ul class="checks">
+          <li><svg width="15" height="15" viewBox="0 0 16 16"><path d="M2 8.5l4 4 8-9" stroke="#B3252B" stroke-width="2" fill="none"/></svg>Öz bağ, öz soyuducu anbar, öz çeşidləmə xətti</li>
+          <li><svg width="15" height="15" viewBox="0 0 16 16"><path d="M2 8.5l4 4 8-9" stroke="#B3252B" stroke-width="2" fill="none"/></svg>Partiya üzrə izlənilə bilən qablaşdırma</li>
+          <li><svg width="15" height="15" viewBox="0 0 16 16"><path d="M2 8.5l4 4 8-9" stroke="#B3252B" stroke-width="2" fill="none"/></svg>Mövsümi 400+ iş yeri</li>
+          <li><svg width="15" height="15" viewBox="0 0 16 16"><path d="M2 8.5l4 4 8-9" stroke="#B3252B" stroke-width="2" fill="none"/></svg>Fitosanitar və laboratoriya sənədləri ilə ixrac</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- certs -->
+  <section class="section dark tight">
+    <div class="wrap">
+      <div class="head"><div>
+        <div class="eyebrow on-dark">Keyfiyyət</div>
+        <h2 style="margin-top:18px">Sənəd və standartlar</h2>
+      </div></div>
+      <div class="certs">
+        <div class="cert"><b>GLOBALG.A.P.</b><span>Yaxşı aqrar təcrübə</span></div>
+        <div class="cert"><b>ISO 22000</b><span>Qida təhlükəsizliyi</span></div>
+        <div class="cert"><b>AQTA</b><span>Fitosanitar sertifikat</span></div>
+        <div class="cert"><b>Pestisid analizi</b><span>Hər partiya üzrə lab. protokolu</span></div>
+      </div>
+      <p class="cal-note">// Nümunə blok — real sertifikatların siyahısını siz təsdiqləyəcəksiniz.</p>
+    </div>
+  </section>
+
+  <!-- news -->
+  <section class="section">
+    <div class="wrap">
+      <div class="head">
+        <div><div class="eyebrow">Xəbərlər</div><h2 style="margin-top:18px">Bağdan xəbərlər</h2></div>
+        <a class="btn dark" href="#/xeberler" data-link>Bütün xəbərlər</a>
+      </div>
+      <div class="news-grid">
+        <a class="card" href="#/xeberler" data-link>
+          <div class="ph" style="background:#C4383D"></div>
+          <div class="card-body"><div class="meta">12 Sentyabr · Yığım</div><h3>Nar yığımı başladı</h3><p>Gəndobdakı 140 hektarlıq nar bağında bu il yığım bir həftə tez başlayıb.</p></div>
+        </a>
+        <a class="card" href="#/xeberler" data-link>
+          <div class="ph" style="background:#4E9E63"></div>
+          <div class="card-body"><div class="meta">28 Avqust · İxrac</div><h3>İlk alma partiyası yola salındı</h3><p>Gala sortu üzrə mövsümün ilk soyuducu konteyneri yükləndi.</p></div>
+        </a>
+        <a class="card" href="#/xeberler" data-link>
+          <div class="ph" style="background:#4E9E63"></div>
+          <div class="card-body"><div class="meta">14 İyul · İnvestisiya</div><h3>Yeni çeşidləmə xətti quraşdırıldı</h3><p>Saatda 8 ton məhsulu kalibr və rəngə görə ayıran optik xətt işə salındı.</p></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- contact -->
+  <section class="section dark" id="elaqe">
+    <div class="wrap contact">
+      <div>
+        <div class="eyebrow on-dark">Əlaqə</div>
+        <h2 style="margin-top:18px">İxrac və topdan satış</h2>
+        <p class="lede" style="margin-top:14px">Sorğunuzu göndərin — məhsul, həcm və yükləmə tarixi üzrə cavab verək.</p>
+        <div class="info" style="margin-top:26px">
+          <div><div class="k">Ünvan</div><div class="v">Gəndob kəndi, Şabran rayonu, Azərbaycan</div></div>
+          <div><div class="k">Telefon</div><div class="v">+994 __ ___ __ __</div></div>
+          <div><div class="k">E-poçt</div><div class="v">ixrac@turaz.az</div></div>
+          <div><div class="k">İş saatları</div><div class="v">B.e – Şən · 09:00 – 18:00</div></div>
+        </div>
+      </div>
+      <form onsubmit="event.preventDefault();this.reset();alert('Demo forma — real versiyada backend-ə yazılacaq.')">
+        <div class="f2">
+          <label>Ad, soyad<input required placeholder="Adınız"></label>
+          <label>Şirkət<input placeholder="Şirkət adı"></label>
+        </div>
+        <div class="f2">
+          <label>E-poçt<input type="email" required placeholder="siz@sirket.com"></label>
+          <label>Maraqlandığı məhsul
+            <select><option>Nar</option><option>Alma</option><option>Heyva</option><option>Nektarin</option><option>Üzüm</option><option>Gilas</option></select>
+          </label>
+        </div>
+        <label>Mesaj<textarea placeholder="Həcm, yükləmə tarixi, təyinat ölkəsi..."></textarea></label>
+        <div><button class="btn" type="submit">Sorğunu göndər</button></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- ---------- PRODUCTS PAGE ---------- -->
+<main class="page" id="page-mehsullar">
+  <div class="pagehead"><div class="wrap">
+    <div class="eyebrow on-dark">Kataloq</div>
+    <h1>Məhsullar</h1>
+  </div></div>
+  <section class="section">
+    <div class="wrap">
+      <div class="prod-grid">
+        <article class="prod"><div class="ph" style="background:#C4383D"><span class="tag">Nar</span></div>
+          <div class="prod-body"><h3>Nar</h3><p>Gülöyşə, Bala Mürsəl. Sentyabr–noyabr yığımı.</p>
+          <div class="spec"><div><span>Kalibr</span><b>250–600 q</b></div><div><span>Brix</span><b>15–17</b></div><div><span>Palet</span><b>1 080 kq</b></div></div></div></article>
+        <article class="prod"><div class="ph" style="background:#4E9E63"><span class="tag">Alma</span></div>
+          <div class="prod-body"><h3>Alma</h3><p>Gala, Golden Delicious, Fuji. ULO anbarında saxlanma.</p>
+          <div class="spec"><div><span>Kalibr</span><b>65–85 mm</b></div><div><span>Brix</span><b>12–14</b></div><div><span>Palet</span><b>1 200 kq</b></div></div></div></article>
+        <article class="prod"><div class="ph" style="background:#DFA23C"><span class="tag">Heyva</span></div>
+          <div class="prod-body"><h3>Heyva</h3><p>Yerli ətirli sortlar, təzə satış və emal üçün.</p>
+          <div class="spec"><div><span>Kalibr</span><b>200–450 q</b></div><div><span>Brix</span><b>13–15</b></div><div><span>Palet</span><b>960 kq</b></div></div></div></article>
+        <article class="prod"><div class="ph" style="background:#E2874E"><span class="tag">Nektarin</span></div>
+          <div class="prod-body"><h3>Nektarin</h3><p>İyul–avqust pəncərəsi, ön soyutma ilə eyni gün anbara.</p>
+          <div class="spec"><div><span>Kalibr</span><b>A / AA</b></div><div><span>Brix</span><b>11–13</b></div><div><span>Palet</span><b>720 kq</b></div></div></div></article>
+        <article class="prod"><div class="ph" style="background:#8464B0"><span class="tag">Üzüm</span></div>
+          <div class="prod-body"><h3>Süfrə üzümü</h3><p>Salxım üzümü, SO₂ pedli qablaşdırma.</p>
+          <div class="spec"><div><span>Salxım</span><b>400–800 q</b></div><div><span>Brix</span><b>16–18</b></div><div><span>Palet</span><b>840 kq</b></div></div></div></article>
+        <article class="prod"><div class="ph" style="background:#D2555F"><span class="tag">Gilas</span></div>
+          <div class="prod-body"><h3>Gilas</h3><p>May–iyun, hava yolu ilə də göndərişə uyğun.</p>
+          <div class="spec"><div><span>Kalibr</span><b>24–30 mm</b></div><div><span>Brix</span><b>16–20</b></div><div><span>Palet</span><b>600 kq</b></div></div></div></article>
+      </div>
+      <p style="font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:20px">// Bütün spesifikasiyalar nümunədir — real dəyərləri siz verəcəksiniz, admin paneldən redaktə olunacaq.</p>
+    </div>
+  </section>
+</main>
+
+<!-- ---------- NEWS PAGE ---------- -->
+<main class="page" id="page-xeberler">
+  <div class="pagehead"><div class="wrap">
+    <div class="eyebrow on-dark">Mətbuat</div>
+    <h1>Xəbərlər</h1>
+  </div></div>
+  <section class="section">
+    <div class="wrap">
+      <div class="news-grid" id="publicNews"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand" style="color:rgba(241,243,237,.9)">
+          <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#4E9E63"/><path d="M16 6c5 3 7.5 6.5 7.5 10.5C23.5 21 20.2 24.5 16 26c-4.2-1.5-7.5-5-7.5-9.5C8.5 12.5 11 9 16 6z" fill="#C4383D"/><circle cx="16" cy="17" r="2.4" fill="#FBFAF6"/></svg>
+          <span><b>TURAZ</b><small>Meyvə bağları</small></span>
+        </div>
+        <p style="margin-top:16px;max-width:34ch">Gəndob kəndi, Şabran rayonu — intensiv bağçılıq, soyuducu saxlama və ixrac.</p>
+      </div>
+      <div><h4>Sayt</h4><a href="#/" data-link>Ana səhifə</a><a href="#/mehsullar" data-link>Məhsullar</a><a href="#/xeberler" data-link>Xəbərlər</a><a href="#/#haqqimizda">Haqqımızda</a></div>
+      <div><h4>Məhsullar</h4><a href="#/mehsullar" data-link>Nar</a><a href="#/mehsullar" data-link>Alma</a><a href="#/mehsullar" data-link>Heyva</a><a href="#/mehsullar" data-link>Üzüm</a></div>
+      <div><h4>Əlaqə</h4><a href="#/#elaqe">İxrac sorğusu</a><a href="#/#elaqe">Karyera</a><a href="#/admin" data-link>Admin panel</a></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 TURAZ MMC</span>
+      <span>Dizayn prototipi · məzmun nümunədir</span>
+    </div>
+  </div>
+</footer>
+</div>
+
+<!-- ══════════ ADMIN ══════════ -->
+<div id="admin" class="page">
+  <!-- login -->
+  <div class="login" id="login">
+    <div class="login-box">
+      <div class="brand" style="color:var(--paper);margin-bottom:26px">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#4E9E63"/><path d="M16 6c5 3 7.5 6.5 7.5 10.5C23.5 21 20.2 24.5 16 26c-4.2-1.5-7.5-5-7.5-9.5C8.5 12.5 11 9 16 6z" fill="#C4383D"/><circle cx="16" cy="17" r="2.4" fill="#FBFAF6"/></svg>
+        <span><b>TURAZ</b><small>İdarəetmə paneli</small></span>
+      </div>
+      <form onsubmit="event.preventDefault();openAdmin()">
+        <label>İstifadəçi<input value="admin@turaz.az"></label>
+        <label>Şifrə<input type="password" value="••••••••"></label>
+        <button class="btn" type="submit" style="width:100%;justify-content:center">Daxil ol</button>
+      </form>
+      <p class="demo-note">Demo — istənilən dəyərlə daxil olun</p>
+    </div>
+  </div>
+
+  <!-- panel -->
+  <div class="adm" id="panel" style="display:none">
+    <aside class="side">
+      <div class="brand" style="color:var(--paper)">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#4E9E63"/><path d="M16 6c5 3 7.5 6.5 7.5 10.5C23.5 21 20.2 24.5 16 26c-4.2-1.5-7.5-5-7.5-9.5C8.5 12.5 11 9 16 6z" fill="#C4383D"/><circle cx="16" cy="17" r="2.4" fill="#FBFAF6"/></svg>
+        <span><b>TURAZ</b><small>Admin</small></span>
+      </div>
+      <nav>
+        <button class="on">İdarə paneli</button>
+        <button>Xəbərlər</button>
+        <button>Məhsullar</button>
+        <button>Yığım təqvimi</button>
+        <button>Qalereya</button>
+        <button>Müraciətlər</button>
+        <button>Səhifələr</button>
+        <button>İstifadəçilər</button>
+      </nav>
+      <div class="out"><a class="btn sm ghost" href="#/" data-link style="width:100%;justify-content:center">Sayta qayıt</a></div>
+    </aside>
+
+    <div class="adm-main">
+      <div class="adm-top">
+        <div><div class="eyebrow on-dark">İdarə paneli</div></div>
+        <div class="who"><span style="opacity:.7">Nurlan Q.</span><span class="avatar">NQ</span></div>
+      </div>
+
+      <div class="adm-body">
+        <div class="kpis">
+          <div class="kpi"><div class="l">Dərc olunmuş xəbər</div><div class="n" id="kpiPub">12</div><div class="d">+2 bu ay</div></div>
+          <div class="kpi"><div class="l">Qaralama</div><div class="n" id="kpiDraft">3</div><div class="d">redaktə gözləyir</div></div>
+          <div class="kpi"><div class="l">Yeni müraciət</div><div class="n">8</div><div class="d">cavablanmayıb</div></div>
+          <div class="kpi"><div class="l">Məhsul kartı</div><div class="n">6</div><div class="d">aktiv</div></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-top">
+            <h3>Xəbərlər</h3>
+            <div style="display:flex;gap:10px;align-items:center">
+              <input placeholder="Başlıqda axtar..." style="width:220px;padding:9px 12px;font-size:13.5px">
+              <button class="btn sm" onclick="openModal()">+ Yeni xəbər</button>
+            </div>
+          </div>
+          <div style="overflow-x:auto">
+            <table>
+              <thead><tr><th>Başlıq</th><th>Kateqoriya</th><th>Tarix</th><th>Status</th><th>Dil</th><th></th></tr></thead>
+              <tbody id="newsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- modal -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Yeni xəbər">
+    <div class="sheet">
+      <div class="sheet-top"><h3>Yeni xəbər</h3><button class="x" onclick="closeModal()" aria-label="Bağla">×</button></div>
+      <div class="sheet-body">
+        <form id="newsForm" onsubmit="event.preventDefault();addNews()">
+          <label>Başlıq<input id="nTitle" required placeholder="Nar yığımı başladı"></label>
+          <div class="f2">
+            <label>Kateqoriya<select id="nCat"><option>Yığım</option><option>İxrac</option><option>İnvestisiya</option><option>Elan</option></select></label>
+            <label>Dil<select id="nLang"><option>AZ</option><option>EN</option><option>RU</option></select></label>
+          </div>
+          <label>Qısa mətn<textarea id="nSum" placeholder="Siyahıda görünəcək 1–2 cümlə"></textarea></label>
+          <label>Şəkil<input type="file"></label>
+        </form>
+      </div>
+      <div class="sheet-foot">
+        <button class="rowbtn" onclick="closeModal()">İmtina</button>
+        <button class="btn sm" onclick="saveDraft()">Qaralama saxla</button>
+        <button class="btn sm" onclick="addNews()">Dərc et</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="flag">DİZAYN PROTOTİPİ</div>
+
+<script>
+/* ---------- data ---------- */
+let news = [
+  {t:'Nar yığımı başladı', c:'Yığım', d:'12.09.2026', s:'pub', l:'AZ', sum:'Gəndobdakı 140 hektarlıq nar bağında bu il yığım bir həftə tez başlayıb.', bg:'#C4383D'},
+  {t:'İlk alma partiyası yola salındı', c:'İxrac', d:'28.08.2026', s:'pub', l:'AZ', sum:'Gala sortu üzrə mövsümün ilk soyuducu konteyneri yükləndi.', bg:'#4E9E63'},
+  {t:'Yeni çeşidləmə xətti quraşdırıldı', c:'İnvestisiya', d:'14.07.2026', s:'pub', l:'AZ', sum:'Saatda 8 ton məhsulu kalibr və rəngə görə ayıran optik xətt işə salındı.', bg:'#4E9E63'},
+  {t:'Mövsümi işçi qəbulu elan olunur', c:'Elan', d:'02.07.2026', s:'dr', l:'AZ', sum:'Yığım mövsümü üçün müvəqqəti iş yerləri açılır.', bg:'#DFA23C'},
+  {t:'Apple harvest season 2026', c:'İxrac', d:'20.06.2026', s:'dr', l:'EN', sum:'Season overview for international partners.', bg:'#8464B0'}
+];
+
+function renderNews(){
+  document.getElementById('newsBody').innerHTML = news.map((n,i)=>`
+    <tr>
+      <td style="font-weight:500">${n.t}</td>
+      <td style="opacity:.7">${n.c}</td>
+      <td style="font-family:var(--mono);font-size:12.5px;opacity:.7">${n.d}</td>
+      <td><span class="badge ${n.s}">${n.s==='pub'?'Dərc olunub':'Qaralama'}</span></td>
+      <td style="font-family:var(--mono);font-size:12px;opacity:.7">${n.l}</td>
+      <td style="text-align:right;white-space:nowrap">
+        <button class="rowbtn" onclick="alert('Redaktə ekranı — real versiyada açılacaq')">Redaktə</button>
+        <button class="rowbtn" onclick="delNews(${i})">Sil</button>
+      </td>
+    </tr>`).join('');
+  document.getElementById('kpiPub').textContent = news.filter(n=>n.s==='pub').length;
+  document.getElementById('kpiDraft').textContent = news.filter(n=>n.s==='dr').length;
+
+  document.getElementById('publicNews').innerHTML = news.filter(n=>n.s==='pub').map(n=>`
+    <article class="card">
+      <div class="ph" style="background:${n.bg}"></div>
+      <div class="card-body"><div class="meta">${n.d} · ${n.c}</div><h3>${n.t}</h3><p>${n.sum}</p></div>
+    </article>`).join('');
+}
+function delNews(i){ news.splice(i,1); renderNews(); }
+function openModal(){ document.getElementById('modal').classList.add('on'); document.getElementById('nTitle').focus(); }
+function closeModal(){ document.getElementById('modal').classList.remove('on'); document.getElementById('newsForm').reset(); }
+function pushNews(status){
+  const t=document.getElementById('nTitle').value.trim(); if(!t) return;
+  const bgs=['#C4383D','#4E9E63','#DFA23C','#8464B0','#4E9E63'];
+  news.unshift({t, c:document.getElementById('nCat').value, d:new Date().toLocaleDateString('az-AZ'),
+    s:status, l:document.getElementById('nLang').value,
+    sum:document.getElementById('nSum').value||'Qısa mətn əlavə edilməyib.', bg:bgs[Math.floor(Math.random()*bgs.length)]});
+  renderNews(); closeModal();
+}
+function addNews(){ pushNews('pub'); }
+function saveDraft(){ pushNews('dr'); }
+function openAdmin(){ document.getElementById('login').style.display='none'; document.getElementById('panel').style.display='grid'; }
+
+/* ---------- router ---------- */
+const pages={'/':'page-home','/mehsullar':'page-mehsullar','/xeberler':'page-xeberler','/admin':'admin'};
+function route(){
+  const raw=(location.hash||'#/').slice(1);
+  const path=raw.split('#')[0]||'/';
+  const id=pages[path]||'page-home';
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const isAdmin = id==='admin';
+  document.getElementById('site').style.display = isAdmin?'none':'block';
+  if(!isAdmin){
+    document.querySelectorAll('.menu a').forEach(a=>a.removeAttribute('aria-current'));
+    const cur=document.querySelector(`.menu a[href="#${path}"]`); if(cur) cur.setAttribute('aria-current','page');
+  }
+  const anchor=raw.split('#')[1];
+  if(anchor){ const el=document.getElementById(anchor); if(el){ setTimeout(()=>el.scrollIntoView({behavior:'smooth'}),60); return; } }
+  window.scrollTo(0,0);
+  document.getElementById('menu').classList.remove('open');
+}
+window.addEventListener('hashchange',route);
+document.getElementById('burger').addEventListener('click',e=>{
+  const m=document.getElementById('menu'); const open=m.classList.toggle('open');
+  e.currentTarget.setAttribute('aria-expanded',open);
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+renderNews(); route();
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: turaz-db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-turaz}
+      POSTGRES_USER: ${POSTGRES_USER:-turaz}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-turaz}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-turaz}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    container_name: turaz-app
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-turaz}
+      DB_USER: ${POSTGRES_USER:-turaz}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-turaz}
+      TURAZ_ADMIN_EMAIL: ${TURAZ_ADMIN_EMAIL:-admin@turaz.az}
+      TURAZ_ADMIN_PASSWORD: ${TURAZ_ADMIN_PASSWORD:-Turaz2026!}
+      THYMELEAF_CACHE: "true"
+    volumes:
+      - ./uploads:/app/uploads
+    ports:
+      - "8080:8080"
+
+volumes:
+  db-data:

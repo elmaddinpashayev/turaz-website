@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/public :: page(~{::title}, ~{::main})}">
+<head>
+    <title th:text="${settings['company.name']} + ' — ' + #{hero.title}">TURAZ</title>
+</head>
+<body>
+<main>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="wrap">
+            <div class="hero-grid">
+                <div>
+                    <div class="eyebrow on-dark" th:text="#{hero.eyebrow(${settings['company.since']})}">1997-dən bəri</div>
+                    <h1 style="margin-top:22px" th:text="#{hero.title}">Gəndobun bağlarında yetişən meyvə.</h1>
+                    <p class="hero-lede" th:text="#{hero.lede}">...</p>
+                    <div class="hero-cta">
+                        <a class="btn" th:href="@{/mehsullar}" th:text="#{hero.catalog}">Məhsul kataloqu</a>
+                        <a class="btn ghost" th:href="@{/elaqe}" th:text="#{hero.inquiry}">İxrac sorğusu</a>
+                    </div>
+                </div>
+                <div class="coord">
+                    <b th:text="${settings['contact.coordinates']}">41°12' N / 48°58' E</b>
+                    <span th:text="#{hero.altitude}">180–420 m</span><br>
+                    <span th:text="#{hero.soil}">Gilli-qumsal torpaq</span>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat">
+                    <div class="n" th:text="${settings['stat.hectares']}">520<span>ha</span></div>
+                    <div class="l" th:text="#{stat.hectares}">Bağ sahəsi</div>
+                </div>
+                <div class="stat">
+                    <div class="n" th:text="${settings['stat.crops']}">6</div>
+                    <div class="l" th:text="#{stat.crops}">Meyvə növü</div>
+                </div>
+                <div class="stat">
+                    <div class="n" th:text="${settings['stat.storage']}">4200</div>
+                    <div class="l" th:text="#{stat.storage}">Anbar tutumu</div>
+                </div>
+                <div class="stat">
+                    <div class="n" th:text="${settings['stat.markets']}">9</div>
+                    <div class="l" th:text="#{stat.markets}">İxrac bazarı</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- YIGIM TEQVIMI -->
+    <section class="section dark">
+        <div class="wrap">
+            <div class="head">
+                <div>
+                    <div class="eyebrow on-dark" th:text="#{harvest.eyebrow}">Yığım təqvimi</div>
+                    <h2 style="margin-top:18px" th:text="#{harvest.title}">Hansı ayda nə yüklənir</h2>
+                    <p class="lede" style="margin-top:14px" th:text="#{harvest.lede}">...</p>
+                </div>
+                <a class="btn ghost" th:href="@{/mehsullar}" th:text="#{products.all}">Bütün məhsullar</a>
+            </div>
+
+            <div class="cal" th:if="${!harvest.isEmpty()}">
+                <div class="cal-months">
+                    <span th:text="#{harvest.crop}">Növ</span>
+                    <span th:each="m : ${#numbers.sequence(1,12)}" th:text="#{'month.' + ${m}}">Yan</span>
+                </div>
+                <div class="cal-row" th:each="w : ${harvest}">
+                    <div class="cal-name">
+                        <i class="dot" th:style="'background:' + ${w.product.accentColor}"></i>
+                        <span th:text="${w.product.name}">Nar</span>
+                    </div>
+                    <div class="bar"
+                         th:style="'grid-column:' + ${w.gridStart()} + '/' + ${w.gridEnd()} + ';background:' + ${w.product.accentColor}"></div>
+                </div>
+            </div>
+            <p class="note" th:if="${harvest.isEmpty()}" th:text="#{harvest.empty}">Təqvim boşdur.</p>
+        </div>
+    </section>
+
+    <!-- MEHSULLAR -->
+    <section class="section">
+        <div class="wrap">
+            <div class="head">
+                <div>
+                    <div class="eyebrow" th:text="#{products.eyebrow}">Kataloq</div>
+                    <h2 style="margin-top:18px" th:text="#{products.title}">Bağdan gələn məhsullar</h2>
+                </div>
+                <a class="btn dark" th:href="@{/mehsullar}" th:text="#{products.all}">Bütün məhsullar</a>
+            </div>
+            <div class="prod-grid">
+                <a class="prod" th:each="p : ${products}" th:href="@{'/mehsullar/' + ${p.slug}}">
+                    <div class="ph" th:style="'background:' + ${p.accentColor}">
+                        <img th:if="${p.coverImage}" th:src="@{'/media/' + ${p.coverImage}}" th:alt="${p.name}">
+                        <span class="tag" th:text="${p.name}">Nar</span>
+                    </div>
+                    <div class="prod-body">
+                        <h3 th:text="${p.name}">Nar</h3>
+                        <p th:text="${p.description}">Təsvir</p>
+                        <div class="spec">
+                            <div th:if="${p.varieties}"><span th:text="#{spec.varieties}">Sortlar</span><b th:text="${p.varieties}"></b></div>
+                            <div th:if="${p.caliber}"><span th:text="#{spec.caliber}">Kalibr</span><b th:text="${p.caliber}"></b></div>
+                            <div th:if="${p.packaging}"><span th:text="#{spec.packaging}">Qablaşdırma</span><b th:text="${p.packaging}"></b></div>
+                            <div th:if="${p.storageConditions}"><span th:text="#{spec.storage}">Saxlama</span><b th:text="${p.storageConditions}"></b></div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ZENCIR -->
+    <section class="section alt tight">
+        <div class="wrap">
+            <div class="head">
+                <div>
+                    <div class="eyebrow" th:text="#{process.eyebrow}">Zəncir</div>
+                    <h2 style="margin-top:18px" th:text="#{process.title}">Ağacdan konteynerə beş mərhələ</h2>
+                </div>
+            </div>
+            <div class="steps">
+                <div class="step"><div class="no">01</div><h3 th:text="#{process.s1.t}"></h3><p th:text="#{process.s1.d}"></p></div>
+                <div class="step"><div class="no">02</div><h3 th:text="#{process.s2.t}"></h3><p th:text="#{process.s2.d}"></p></div>
+                <div class="step"><div class="no">03</div><h3 th:text="#{process.s3.t}"></h3><p th:text="#{process.s3.d}"></p></div>
+                <div class="step"><div class="no">04</div><h3 th:text="#{process.s4.t}"></h3><p th:text="#{process.s4.d}"></p></div>
+                <div class="step"><div class="no">05</div><h3 th:text="#{process.s5.t}"></h3><p th:text="#{process.s5.d}"></p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HAQQIMIZDA -->
+    <section class="section">
+        <div class="wrap split">
+            <div class="figure">
+                <span class="cap" th:text="${settings['contact.address.' + lang]}">Gəndob</span>
+            </div>
+            <div>
+                <div class="eyebrow" th:text="#{about.eyebrow}">Haqqımızda</div>
+                <h2 style="margin-top:18px" th:text="${about.title}">Başlıq</h2>
+                <p class="lede" style="margin-top:18px" th:text="${about.body}">Mətn</p>
+                <a class="btn dark" style="margin-top:26px" th:href="@{/haqqimizda}" th:text="#{about.more}">Ətraflı</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- XEBERLER -->
+    <section class="section alt" th:if="${!latestNews.isEmpty()}">
+        <div class="wrap">
+            <div class="head">
+                <div>
+                    <div class="eyebrow" th:text="#{news.eyebrow}">Xəbərlər</div>
+                    <h2 style="margin-top:18px" th:text="#{news.title}">Bağdan xəbərlər</h2>
+                </div>
+                <a class="btn dark" th:href="@{/xeberler}" th:text="#{news.all}">Bütün xəbərlər</a>
+            </div>
+            <div class="news-grid">
+                <a class="card" th:each="n : ${latestNews}" th:href="@{'/xeberler/' + ${n.slug}}">
+                    <div class="ph">
+                        <img th:if="${n.coverImage}" th:src="@{'/media/' + ${n.coverImage}}" th:alt="${n.title}">
+                    </div>
+                    <div class="card-body">
+                        <div class="meta">
+                            <span th:text="${#temporals.format(n.publishedAt, 'dd.MM.yyyy')}">01.01.2026</span>
+                            <span th:if="${n.category}" th:text="' · ' + ${n.category}"></span>
+                        </div>
+                        <h3 th:text="${n.title}">Başlıq</h3>
+                        <p th:text="${n.summary}">Qısa mətn</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ELAQE -->
+    <section class="section dark" id="elaqe">
+        <div class="wrap contact">
+            <div>
+                <div class="eyebrow on-dark" th:text="#{contact.eyebrow}">Əlaqə</div>
+                <h2 style="margin-top:18px" th:text="#{contact.title}">İxrac və topdan satış</h2>
+                <p class="lede" style="margin-top:14px" th:text="#{contact.lede}">...</p>
+                <div class="info" style="margin-top:26px">
+                    <div><div class="k" th:text="#{contact.address}">Ünvan</div>
+                         <div class="v" th:text="${settings['contact.address.' + lang]}">Gəndob</div></div>
+                    <div><div class="k" th:text="#{contact.phone}">Telefon</div>
+                         <div class="v" th:text="${settings['contact.phone']}">+994</div></div>
+                    <div><div class="k" th:text="#{contact.email}">E-poçt</div>
+                         <div class="v" th:text="${settings['contact.email']}">mail</div></div>
+                    <div><div class="k" th:text="#{contact.hours}">İş saatları</div>
+                         <div class="v" th:text="${settings['contact.hours']}">09:00 – 18:00</div></div>
+                </div>
+            </div>
+            <div>
+                <div class="alert" th:if="${sent}" th:text="#{contact.sent}">Göndərildi</div>
+                <form th:action="@{/elaqe}" th:object="${message}" method="post">
+                    <div class="hp"><label>Website<input type="text" th:field="*{website}" tabindex="-1" autocomplete="off"></label></div>
+                    <div class="f2">
+                        <label><span th:text="#{contact.name}">Ad</span><input type="text" th:field="*{name}" required></label>
+                        <label><span th:text="#{contact.company}">Şirkət</span><input type="text" th:field="*{company}"></label>
+                    </div>
+                    <div class="f2">
+                        <label><span th:text="#{contact.email}">E-poçt</span><input type="email" th:field="*{email}" required></label>
+                        <label><span th:text="#{contact.phone}">Telefon</span><input type="text" th:field="*{phone}"></label>
+                    </div>
+                    <label><span th:text="#{contact.product}">Məhsul</span><select th:field="*{productInterest}">
+                            <option value=""></option>
+                            <option th:each="p : ${products}" th:value="${p.nameAz}" th:text="${p.name}"></option>
+                        </select>
+                    </label>
+                    <label><span th:text="#{contact.message}">Mesaj</span><textarea th:field="*{message}" th:placeholder="#{contact.placeholder}" required></textarea>
+                    </label>
+                    <div><button class="btn" type="submit" th:text="#{contact.send}">Göndər</button></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+</main>
+</body>
+</html>

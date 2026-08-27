@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/admin :: page(~{::title}, ~{::section})}">
+<head><title>Səhifələr — TURAZ admin</title></head>
+<body>
+<section>
+    <div class="page-title">
+        <h1>Səhifələr</h1>
+        <a class="btn" th:href="@{/admin/sehifeler/yeni}">+ Yeni səhifə</a>
+    </div>
+    <div class="panel">
+        <div class="tbl-wrap">
+            <table>
+                <thead><tr><th>Açar</th><th>Başlıq (AZ)</th><th>Tərcümə</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="p : ${pages}">
+                    <td style="font-family:var(--mono)" th:text="${p.pageKey}"></td>
+                    <td><a th:href="@{'/admin/sehifeler/' + ${p.id}}" th:text="${p.titleAz}"></a></td>
+                    <td style="font-family:var(--mono);font-size:11.5px;opacity:.65">
+                        <span>AZ</span><span th:if="${p.titleEn}"> · EN</span><span th:if="${p.titleRu}"> · RU</span>
+                    </td>
+                    <td style="text-align:right"><a class="rowbtn" th:href="@{'/admin/sehifeler/' + ${p.id}}">Redaktə</a></td>
+                </tr>
+                <tr th:if="${pages.isEmpty()}"><td colspan="4" style="opacity:.6">Səhifə yoxdur</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <p class="hint">Açarlar sayta bağlıdır: <b>about</b> — Haqqımızda, <b>quality</b> — Keyfiyyət bloku.</p>
+</section>
+</body>
+</html>

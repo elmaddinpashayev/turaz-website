@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/admin :: page(~{::title}, ~{::section})}">
+<head><title>İstifadəçilər — TURAZ admin</title></head>
+<body>
+<section>
+    <div class="page-title">
+        <h1>İstifadəçilər</h1>
+        <a class="btn" th:href="@{/admin/istifadeciler/yeni}">+ Yeni istifadəçi</a>
+    </div>
+    <div class="panel">
+        <div class="tbl-wrap">
+            <table>
+                <thead><tr><th></th><th>Ad, soyad</th><th>E-poçt</th><th>Rol</th><th>Status</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="u : ${users}">
+                    <td><span class="avatar" th:text="${u.initials()}"></span></td>
+                    <td><a th:href="@{'/admin/istifadeciler/' + ${u.id}}" th:text="${u.fullName}"></a></td>
+                    <td style="opacity:.75" th:text="${u.email}"></td>
+                    <td><span th:class="'badge ' + (${u.role.name() == 'ADMIN'} ? 'new' : 'mut')" th:text="${u.role}"></span></td>
+                    <td><span th:class="'badge ' + (${u.enabled} ? 'ok' : 'warn')" th:text="${u.enabled} ? 'Aktiv' : 'Bloklanıb'"></span></td>
+                    <td style="text-align:right;white-space:nowrap">
+                        <a class="rowbtn" th:href="@{'/admin/istifadeciler/' + ${u.id}}">Redaktə</a>
+                        <form class="inline" th:action="@{'/admin/istifadeciler/' + ${u.id} + '/sil'}" method="post"
+                              data-confirm="İstifadəçi silinsin?">
+                            <button class="rowbtn" type="submit">Sil</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <p class="hint">ADMIN — hər şeyə icazə (istifadəçilər, parametrlər daxil). EDITOR — yalnız kontent bölmələri.</p>
+</section>
+</body>
+</html>

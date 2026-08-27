@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/public :: page(~{::title}, ~{::main})}">
+<head><title th:text="#{nav.contact} + ' — TURAZ'">Əlaqə</title></head>
+<body>
+<main>
+    <div class="pagehead">
+        <div class="wrap">
+            <div class="eyebrow on-dark" th:text="#{contact.eyebrow}">Əlaqə</div>
+            <h1 th:text="#{contact.title}">İxrac və topdan satış</h1>
+        </div>
+    </div>
+
+    <section class="section dark">
+        <div class="wrap contact">
+            <div>
+                <p class="lede" th:text="#{contact.lede}"></p>
+                <div class="info" style="margin-top:26px">
+                    <div><div class="k" th:text="#{contact.address}"></div>
+                         <div class="v" th:text="${settings['contact.address.' + lang]}"></div></div>
+                    <div><div class="k" th:text="#{contact.phone}"></div>
+                         <div class="v" th:text="${settings['contact.phone']}"></div></div>
+                    <div><div class="k" th:text="#{contact.email}"></div>
+                         <div class="v" th:text="${settings['contact.email']}"></div></div>
+                    <div><div class="k" th:text="#{contact.hours}"></div>
+                         <div class="v" th:text="${settings['contact.hours']}"></div></div>
+                </div>
+            </div>
+            <div>
+                <div class="alert" th:if="${sent}" th:text="#{contact.sent}"></div>
+                <form th:action="@{/elaqe}" th:object="${message}" method="post">
+                    <div class="hp"><label>Website<input type="text" th:field="*{website}" tabindex="-1" autocomplete="off"></label></div>
+                    <div class="f2">
+                        <label><span th:text="#{contact.name}">Ad</span><input type="text" th:field="*{name}" required>
+                            <span class="err" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+                        </label>
+                        <label><span th:text="#{contact.company}">Şirkət</span><input type="text" th:field="*{company}"></label>
+                    </div>
+                    <div class="f2">
+                        <label><span th:text="#{contact.email}">E-poçt</span><input type="email" th:field="*{email}" required>
+                            <span class="err" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+                        </label>
+                        <label><span th:text="#{contact.phone}">Telefon</span><input type="text" th:field="*{phone}"></label>
+                    </div>
+                    <label><span th:text="#{contact.product}">Məhsul</span><select th:field="*{productInterest}">
+                            <option value=""></option>
+                            <option th:each="p : ${products}" th:value="${p.nameAz}" th:text="${p.name}"></option>
+                        </select>
+                    </label>
+                    <label><span th:text="#{contact.message}">Mesaj</span><textarea th:field="*{message}" th:placeholder="#{contact.placeholder}" required></textarea>
+                        <span class="err" th:if="${#fields.hasErrors('message')}" th:errors="*{message}"></span>
+                    </label>
+                    <div><button class="btn" type="submit" th:text="#{contact.send}">Göndər</button></div>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/public :: page(~{::title}, ~{::main})}">
+<head><title th:text="#{error.title}">Xəta</title></head>
+<body>
+<main>
+    <section class="section" style="text-align:center;padding:140px 0">
+        <div class="wrap">
+            <div style="font-family:var(--mono);color:var(--nar);letter-spacing:.2em" th:text="${status}">404</div>
+            <h1 style="margin:20px 0 26px" th:text="#{error.title}">Səhifə tapılmadı</h1>
+            <a class="btn dark" th:href="@{/}" th:text="#{error.back}">Ana səhifə</a>
+        </div>
+    </section>
+</main>
+</body>
+</html>

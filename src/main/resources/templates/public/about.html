@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/public :: page(~{::title}, ~{::main})}">
+<head><title th:text="#{nav.about} + ' — TURAZ'">Haqqımızda</title></head>
+<body>
+<main>
+    <div class="pagehead">
+        <div class="wrap">
+            <div class="eyebrow on-dark" th:text="#{about.eyebrow}">Haqqımızda</div>
+            <h1 th:text="${about.title}">Başlıq</h1>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="wrap split">
+            <div class="figure">
+                <img th:if="${!gallery.isEmpty()}" th:src="@{'/media/' + ${gallery[0].fileName}}" alt="">
+                <span class="cap" th:text="${settings['contact.address.' + lang]}"></span>
+            </div>
+            <div class="prose">
+                <p th:each="para : ${#strings.arraySplit(about.body, '\n')}" th:if="${!#strings.isEmpty(para)}" th:text="${para}"></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section dark tight">
+        <div class="wrap">
+            <div class="head"><div>
+                <div class="eyebrow on-dark" th:text="${quality.title}">Keyfiyyət</div>
+                <h2 style="margin-top:18px" th:text="${quality.title}">Sənəd və standartlar</h2>
+            </div></div>
+            <p class="lede" th:text="${quality.body}"></p>
+        </div>
+    </section>
+
+    <section class="section alt tight" th:if="${!gallery.isEmpty()}">
+        <div class="wrap">
+            <div class="head"><div>
+                <div class="eyebrow" th:text="#{gallery.eyebrow}">Qalereya</div>
+                <h2 style="margin-top:18px" th:text="#{gallery.title}">Bağdan kadrlar</h2>
+            </div>
+            <a class="btn dark" th:href="@{/qalereya}" th:text="#{nav.gallery}">Qalereya</a></div>
+            <div class="gal-grid">
+                <figure th:each="g, s : ${gallery}" th:if="${s.index < 8}">
+                    <img th:src="@{'/media/' + ${g.fileName}}" th:alt="${g.caption}">
+                    <figcaption th:if="${g.caption}" th:text="${g.caption}"></figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

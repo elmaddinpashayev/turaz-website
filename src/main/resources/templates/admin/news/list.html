@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/admin :: page(~{::title}, ~{::section})}">
+<head><title>Xəbərlər — TURAZ admin</title></head>
+<body>
+<section>
+    <div class="page-title">
+        <h1>Xəbərlər</h1>
+        <div style="display:flex;gap:10px;align-items:center">
+            <form th:action="@{/admin/xeberler}" method="get" style="display:flex;gap:8px">
+                <input type="text" name="q" th:value="${q}" placeholder="Başlıqda axtar..." style="width:220px">
+                <button class="btn ghost sm" type="submit">Axtar</button>
+            </form>
+            <a class="btn" th:href="@{/admin/xeberler/yeni}">+ Yeni xəbər</a>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="tbl-wrap">
+            <table>
+                <thead><tr><th></th><th>Başlıq</th><th>Kateqoriya</th><th>Tarix</th><th>Status</th><th>Tərcümə</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="p : ${posts.content}">
+                    <td><img class="thumb" th:if="${p.coverImage}" th:src="@{'/media/' + ${p.coverImage}}" alt=""></td>
+                    <td><a th:href="@{'/admin/xeberler/' + ${p.id}}" th:text="${p.titleAz}">Başlıq</a></td>
+                    <td style="opacity:.7" th:text="${p.category}"></td>
+                    <td style="font-family:var(--mono);font-size:12.5px;opacity:.7"
+                        th:text="${p.publishedAt != null ? #temporals.format(p.publishedAt, 'dd.MM.yyyy') : '—'}"></td>
+                    <td><span th:class="'badge ' + (${p.published} ? 'ok' : 'warn')"
+                              th:text="${p.published} ? 'Dərc olunub' : 'Qaralama'"></span></td>
+                    <td style="font-family:var(--mono);font-size:11.5px;opacity:.65">
+                        <span>AZ</span>
+                        <span th:if="${p.titleEn}"> · EN</span>
+                        <span th:if="${p.titleRu}"> · RU</span>
+                    </td>
+                    <td style="text-align:right;white-space:nowrap">
+                        <a class="rowbtn" th:href="@{'/admin/xeberler/' + ${p.id}}">Redaktə</a>
+                        <form class="inline" th:action="@{'/admin/xeberler/' + ${p.id} + '/status'}" method="post">
+                            <button class="rowbtn" type="submit" th:text="${p.published} ? 'Gizlət' : 'Dərc et'"></button>
+                        </form>
+                        <form class="inline" th:action="@{'/admin/xeberler/' + ${p.id} + '/sil'}" method="post"
+                              data-confirm="Bu xəbər silinsin?">
+                            <button class="rowbtn" type="submit">Sil</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${posts.isEmpty()}"><td colspan="7" style="opacity:.6">Xəbər tapılmadı</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div style="display:flex;gap:10px;justify-content:center;font-family:var(--mono);font-size:13px"
+         th:if="${posts.totalPages > 1}">
+        <a class="rowbtn" th:if="${!posts.first}" th:href="@{/admin/xeberler(page=${posts.number - 1}, q=${q})}">←</a>
+        <span style="padding:6px 11px" th:text="${posts.number + 1} + ' / ' + ${posts.totalPages}"></span>
+        <a class="rowbtn" th:if="${!posts.last}" th:href="@{/admin/xeberler(page=${posts.number + 1}, q=${q})}">→</a>
+    </div>
+</section>
+</body>
+</html>

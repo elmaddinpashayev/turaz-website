@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/public :: page(~{::title}, ~{::main})}">
+<head><title th:text="${product.name} + ' — TURAZ'">Məhsul</title></head>
+<body>
+<main>
+    <div class="pagehead">
+        <div class="wrap">
+            <div class="eyebrow on-dark" th:text="#{products.eyebrow}">Kataloq</div>
+            <h1 th:text="${product.name}">Nar</h1>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="wrap split">
+            <div class="figure" th:style="'background:' + ${product.accentColor}">
+                <img th:if="${product.coverImage}" th:src="@{'/media/' + ${product.coverImage}}" th:alt="${product.name}">
+                <span class="cap" th:text="${product.name}">Nar</span>
+            </div>
+            <div>
+                <p class="lede" th:text="${product.description}">Təsvir</p>
+                <div class="spec" style="margin-top:28px">
+                    <div th:if="${product.varieties}"><span th:text="#{spec.varieties}"></span><b th:text="${product.varieties}"></b></div>
+                    <div th:if="${product.caliber}"><span th:text="#{spec.caliber}"></span><b th:text="${product.caliber}"></b></div>
+                    <div th:if="${product.brix}"><span th:text="#{spec.brix}"></span><b th:text="${product.brix}"></b></div>
+                    <div th:if="${product.packaging}"><span th:text="#{spec.packaging}"></span><b th:text="${product.packaging}"></b></div>
+                    <div th:if="${product.storageConditions}"><span th:text="#{spec.storage}"></span><b th:text="${product.storageConditions}"></b></div>
+                    <div th:if="${product.palletWeight}"><span th:text="#{spec.pallet}"></span><b th:text="${product.palletWeight}"></b></div>
+                </div>
+                <a class="btn" style="margin-top:30px" th:href="@{/elaqe}" th:text="#{hero.inquiry}">Sorğu göndər</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section alt tight">
+        <div class="wrap">
+            <div class="head"><div><h2 th:text="#{products.all}">Digər məhsullar</h2></div></div>
+            <div class="prod-grid">
+                <a class="prod" th:each="p : ${others}" th:if="${p.id != product.id}" th:href="@{'/mehsullar/' + ${p.slug}}">
+                    <div class="ph" th:style="'background:' + ${p.accentColor}">
+                        <img th:if="${p.coverImage}" th:src="@{'/media/' + ${p.coverImage}}" th:alt="${p.name}">
+                        <span class="tag" th:text="${p.name}"></span>
+                    </div>
+                    <div class="prod-body"><h3 th:text="${p.name}"></h3><p th:text="${p.description}"></p></div>
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

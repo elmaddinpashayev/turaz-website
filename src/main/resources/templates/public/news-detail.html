@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/public :: page(~{::title}, ~{::main})}">
+<head><title th:text="${post.title} + ' — TURAZ'">Xəbər</title></head>
+<body>
+<main>
+    <div class="pagehead">
+        <div class="wrap">
+            <div class="eyebrow on-dark">
+                <span th:text="${#temporals.format(post.publishedAt, 'dd.MM.yyyy')}"></span>
+                <span th:if="${post.category}" th:text="' · ' + ${post.category}"></span>
+            </div>
+            <h1 th:text="${post.title}">Başlıq</h1>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="wrap" style="max-width:760px">
+            <img th:if="${post.coverImage}" th:src="@{'/media/' + ${post.coverImage}}" th:alt="${post.title}"
+                 style="margin-bottom:34px">
+            <p class="lede" style="margin-bottom:26px" th:text="${post.summary}"></p>
+            <div class="prose">
+                <p th:each="para : ${#strings.arraySplit(post.body, '\n')}" th:if="${!#strings.isEmpty(para)}" th:text="${para}"></p>
+            </div>
+            <a class="btn dark" style="margin-top:36px" th:href="@{/xeberler}" th:text="#{news.back}">Geri</a>
+        </div>
+    </section>
+
+    <section class="section alt tight" th:if="${!latestNews.isEmpty()}">
+        <div class="wrap">
+            <div class="head"><div><h2 th:text="#{news.other}">Digər xəbərlər</h2></div></div>
+            <div class="news-grid">
+                <a class="card" th:each="n : ${latestNews}" th:if="${n.id != post.id}" th:href="@{'/xeberler/' + ${n.slug}}">
+                    <div class="ph">
+                        <img th:if="${n.coverImage}" th:src="@{'/media/' + ${n.coverImage}}" th:alt="${n.title}">
+                    </div>
+                    <div class="card-body">
+                        <div class="meta" th:text="${#temporals.format(n.publishedAt, 'dd.MM.yyyy')}"></div>
+                        <h3 th:text="${n.title}"></h3>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

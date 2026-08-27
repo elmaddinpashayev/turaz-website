@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/admin :: page(~{::title}, ~{::section})}">
+<head><title>Səhifə — TURAZ admin</title></head>
+<body>
+<section>
+    <div class="page-title">
+        <h1 th:text="${page.id == null} ? 'Yeni səhifə' : 'Səhifəni redaktə et'">Səhifə</h1>
+        <a class="btn ghost" th:href="@{/admin/sehifeler}">Geri</a>
+    </div>
+    <div class="panel">
+        <div class="panel-body">
+            <form th:action="@{/admin/sehifeler/save}" th:object="${page}" method="post">
+                <input type="hidden" th:field="*{id}">
+                <label style="max-width:280px">Açar (dəyişməyin)
+                    <input type="text" th:field="*{pageKey}" required>
+                </label>
+
+                <div data-tabs>
+                    <div class="tabs">
+                        <button type="button" class="on">Azərbaycan</button>
+                        <button type="button">English</button>
+                        <button type="button">Русский</button>
+                    </div>
+                    <div class="tabpane on">
+                        <label>Başlıq (AZ)<input type="text" th:field="*{titleAz}"></label>
+                        <label>Mətn (AZ)<textarea th:field="*{bodyAz}" style="min-height:220px"></textarea></label>
+                    </div>
+                    <div class="tabpane">
+                        <label>Title (EN)<input type="text" th:field="*{titleEn}"></label>
+                        <label>Body (EN)<textarea th:field="*{bodyEn}" style="min-height:220px"></textarea></label>
+                    </div>
+                    <div class="tabpane">
+                        <label>Заголовок (RU)<input type="text" th:field="*{titleRu}"></label>
+                        <label>Текст (RU)<textarea th:field="*{bodyRu}" style="min-height:220px"></textarea></label>
+                    </div>
+                </div>
+
+                <div style="display:flex;gap:10px;margin-top:20px">
+                    <button class="btn" type="submit">Yadda saxla</button>
+                    <a class="btn ghost" th:href="@{/admin/sehifeler}">İmtina</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+</body>
+</html>

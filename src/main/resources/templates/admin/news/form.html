@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/admin :: page(~{::title}, ~{::section})}">
+<head><title>Xəbər — TURAZ admin</title></head>
+<body>
+<section>
+    <div class="page-title">
+        <h1 th:text="${post.id == null} ? 'Yeni xəbər' : 'Xəbəri redaktə et'">Yeni xəbər</h1>
+        <a class="btn ghost" th:href="@{/admin/xeberler}">Geri</a>
+    </div>
+
+    <div class="panel">
+        <div class="panel-body">
+            <form th:action="@{/admin/xeberler/save}" th:object="${post}" method="post" enctype="multipart/form-data">
+                <input type="hidden" th:field="*{id}">
+
+                <div data-tabs>
+                    <div class="tabs">
+                        <button type="button" class="on">Azərbaycan</button>
+                        <button type="button">English</button>
+                        <button type="button">Русский</button>
+                    </div>
+
+                    <div class="tabpane on">
+                        <label>Başlıq (AZ)
+                            <input type="text" th:field="*{titleAz}" required>
+                            <span class="err" th:if="${#fields.hasErrors('titleAz')}" th:errors="*{titleAz}"></span>
+                        </label>
+                        <label>Qısa mətn (AZ)<textarea th:field="*{summaryAz}" style="min-height:70px"></textarea></label>
+                        <label>Mətn (AZ)<textarea th:field="*{bodyAz}" style="min-height:200px"></textarea></label>
+                    </div>
+                    <div class="tabpane">
+                        <label>Title (EN)<input type="text" th:field="*{titleEn}"></label>
+                        <label>Summary (EN)<textarea th:field="*{summaryEn}" style="min-height:70px"></textarea></label>
+                        <label>Body (EN)<textarea th:field="*{bodyEn}" style="min-height:200px"></textarea></label>
+                    </div>
+                    <div class="tabpane">
+                        <label>Заголовок (RU)<input type="text" th:field="*{titleRu}"></label>
+                        <label>Краткий текст (RU)<textarea th:field="*{summaryRu}" style="min-height:70px"></textarea></label>
+                        <label>Текст (RU)<textarea th:field="*{bodyRu}" style="min-height:200px"></textarea></label>
+                    </div>
+                </div>
+
+                <div class="f3" style="margin-top:20px">
+                    <label>Kateqoriya
+                        <select th:field="*{category}">
+                            <option value="Yığım">Yığım</option>
+                            <option value="İxrac">İxrac</option>
+                            <option value="İnvestisiya">İnvestisiya</option>
+                            <option value="Elan">Elan</option>
+                        </select>
+                    </label>
+                    <label>Status
+                        <select th:field="*{status}">
+                            <option th:value="DRAFT">Qaralama</option>
+                            <option th:value="PUBLISHED">Dərc olunub</option>
+                        </select>
+                    </label>
+                    <label>Dərc tarixi<input type="date" th:field="*{publishedAt}"></label>
+                </div>
+
+                <div class="f2">
+                    <label>Slug (URL)
+                        <input type="text" th:field="*{slug}" placeholder="avtomatik yaradılır">
+                        <span class="hint">Boş buraxsanız başlıqdan yaradılacaq</span>
+                    </label>
+                    <label>Örtük şəkli
+                        <input type="file" name="coverFile" accept="image/*">
+                        <span class="hint">jpg / png / webp · maks. 5 MB</span>
+                    </label>
+                </div>
+
+                <img class="thumb" style="width:180px;height:120px" th:if="*{coverImage}"
+                     th:src="@{'/media/' + *{coverImage}}" alt="">
+
+                <div style="display:flex;gap:10px">
+                    <button class="btn" type="submit">Yadda saxla</button>
+                    <a class="btn ghost" th:href="@{/admin/xeberler}">İmtina</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+</body>
+</html>
